@@ -38,3 +38,15 @@ Modèle :
 - **Adaptations prévues** : Clawd seulement dans la vidéo 2, dans le rôle de Claude ; palette et motifs KHAOULA peints au pinceau ; pas de texte dans l'animation (titres ajoutés au montage) ; rendu limité aux moments forts, car il est lent sans carte graphique dédiée.
 - **Changement par rapport au Design System v1** : 24 images par seconde au lieu de 30, pour accélérer le rendu (24 est aussi le standard de l'animation).
 - **Fichier de contexte créé** : `CLAUDE.md`.
+
+## 2026-11-30 · Claude Code · Test de vitesse, palette et premier zellige
+- **Demande** : mesurer le temps de rendu d'une image, décider si j'évite les remplissages aquarelle, créer `src/khaoula.js` (palette + premier motif zellige) et le montrer sur une image fixe.
+- **Contexte fourni** : `CLAUDE.md`, `RESUME-PROJET.md`, `ANIMATION_GUIDE.md`.
+- **Résultat** :
+  - Installation des dépendances (`npm install`). Le rendu utilise la puce graphique intégrée Intel UHD (pas de carte dédiée).
+  - Test de vitesse sur la démo du kit (fonds en aquarelle `fill`) : **environ 5 s par image** (de 2,2 à 6,5 s sur 13 images d'affilée). C'est plus que la limite de 2 s fixée dans `CLAUDE.md` → **décision : pas de `fill` dans les fonds**, seulement `wash` (aplats) et `hatch`.
+  - `src/khaoula.js` : constante `KH` (bleu nuit, ivoire, or, rouge, encre), `PAL.paper = KH.ivoire`, `PAL.ink = KH.encre`, et la fonction `zellige()` (étoiles à 8 branches et croix, lignes fines, option de cœur rouge et d'apparition progressive du centre vers les bords).
+  - Planche d'essai `src/scenes/essai-khaoula.js` (boucle `khaoula`) : or sur bleu nuit à gauche, bleu nuit sur ivoire à droite. Image : `out/stills/t1_00.png`. **1,6 s par image**, sous la limite, grâce aux lignes et aplats sans aquarelle.
+- **Problème** : la démo du kit est 3 fois trop lente pour mon portable ; 7 minutes de vidéo prendraient environ 14 h de rendu avec ce style de fond.
+- **Correction** : motifs en lignes fines et fonds en aplat ; rendre seulement les moments forts, avec `--frames --workers=2` pour les longs rendus.
+- **Lien de la conversation ou commit** : [à ajouter après validation]
