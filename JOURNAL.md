@@ -50,3 +50,53 @@ Modèle :
 - **Problème** : la démo du kit est 3 fois trop lente pour mon portable ; 7 minutes de vidéo prendraient environ 14 h de rendu avec ce style de fond.
 - **Correction** : motifs en lignes fines et fonds en aplat ; rendre seulement les moments forts, avec `--frames --workers=2` pour les longs rendus.
 - **Lien de la conversation ou commit** : [à ajouter après validation]
+
+## 2026-12-01 · Claude Code · Relecture de l'énoncé, questions et ressources
+- **Demande** : prendre connaissance de l'énoncé (`Projet de fin de session - LLM.pdf`) et me poser des questions ; puis lire mes deux présentations et m'expliquer le dossier `Motion-Design`.
+- **Contexte fourni** : l'énoncé PDF, `Fiches de constats d'audit assistées par LLM1.pptx`, `Presentation_Accidents_Quebec.pptx`, l'archive `Motion-Design/editing-os-v3.zip`.
+- **Résultat** :
+  - 7 questions posées ; décisions : vidéo 3 élargie à l'artisanat, avatar de moi pour la vidéo 1, Copilot disponible, livrables dans `khaoula-videos`.
+  - Les deux présentations résumées pour nourrir la vidéo 1 (chiffres et formule clé dans `RESUME-PROJET.md`).
+  - Analyse du kit Editing OS : complément utile au kit p5.js (qui n'a pas de texte), mais pensé pour des reels verticaux et pour Mac.
+- **Problème** : trois points mal couverts par le plan face à l'énoncé (contexte partagé entre outils, conservation des essais ratés, Design System utilisé pendant la production) ; la règle « pas de personne réelle » contredit l'idée d'avatar.
+- **Correction** : nouveaux points ouverts dans `RESUME-PROJET.md` (style de l'avatar, Design System de référence, bibliothèque PDF → Markdown).
+- **Lien de la conversation ou commit** : [à ajouter]
+- **Suite (même jour), décisions** : avatar **réaliste** de moi pour la vidéo 1 (exception ajoutée dans `CLAUDE.md`, la règle « pas de personne réelle » reste valable pour tout le reste) ; Design System de référence : **celui de Claude (v1)** ; conversion PDF → Markdown : **pymupdf4llm**.
+- **Suite, changement de cap sur le personnage** : j'ai d'abord choisi un avatar réaliste de moi, puis j'y ai renoncé. Trois options comparées : (A) portrait réaliste généré par IA qui parle, (B) portrait illustré animé par un outil de photo parlante, (C) narratrice peinte dans le kit. **Choix : C**, une narratrice tunisienne voilée fictive, peinte au pinceau. Pourquoi : cohérente avec les clips, gratuite, réutilisable dans la vidéo 3, et sans risque de confusion avec une vraie personne (A aurait pu faire croire que c'est moi). Pas de photo d'une vraie personne : pas de droits d'image. `CLAUDE.md` mis à jour.
+
+## 2026-12-01 · Claude Code · Fiche de modèle de la narratrice (v1)
+- **Demande** : peindre la narratrice choisie (option C) d'après la fiche validée : foulard bleu nuit bordé d'or, jasmin, haut ivoire avec frise mergoum, broche rouge, 4 expressions, bouche animée.
+- **Contexte fourni** : `CLAUDE.md` (palette, règle « pas de personne réelle »), la fiche du personnage validée dans la conversation.
+- **Résultat** : `src/personnage.js` (fonction `narratrice()`, expressions `accueillante`, `attentive`, `souriante`, `fiere`, respiration, clignements, `boucheVoix()` pour suivre le volume de la voix) ; `jasmin()` ajouté à `src/khaoula.js` ; fiche `src/scenes/fiche-narratrice.js` (boucle `narratrice`). Image : `out/stills/t1_00.png`, environ 1,7 s par image.
+- **Problème** : 1re version, filet or coupé à droite du visage et vue de trois-quarts presque identique à la vue de face.
+- **Correction** : filet or redessiné comme un contour fermé ; visage plus décalé et plus étroit en trois-quarts. Reste à juger avec Khaoula : expressions encore peu différentes, petit point parasite près de la joue en trois-quarts.
+- **Lien de la conversation ou commit** : [à ajouter après validation]
+- **Itération v2 (même jour), à ma demande « expressions plus marquées »** : chaque expression a maintenant sa forme propre. Souriante : yeux rieurs en arcs, bouche ouverte avec dents. Attentive : sourcils hauts relevés au centre, grands yeux, regard de côté, tête penchée. Fière : paupières mi-closes, sourcils bas vers le nez, menton relevé. Accueillante : large sourire entrouvert. Correction aussi : en trois-quarts, l'œil proche sortait du visage (c'était le point parasite) ; la « bouche 0 » de la fiche n'était pas fermée. La fiche de 8 narratrices prend 2,2 s par image ; un clip n'en montrera qu'une, donc beaucoup moins.
+- **Itération v3 (même jour), à ma demande « voile plus fin, pas très ample sur le visage »** : contour de la tête resserré (largeur 6,4u → 5,1u, hauteur 7,2u → 6u), drapé moins large (épaules du voile 9,8u → 8u), plis, broche et jasmin rapprochés. Problème apparu : le bandeau du front dépassait du voile avec des coins carrés → bandeau raccourci. Le jasmin flottait hors du voile → recalé. Reste : quand la tête penche (souriante, fière), la 2e fleur de jasmin touche le haut du front. Rendu : 1,5 s par image pour la fiche.
+
+## 2026-12-01 · ChatGPT + Claude Code · Narratrice v4 d'après une référence ChatGPT
+- **Demande** : raffiner la narratrice. Claude Code m'a rédigé un prompt pour ChatGPT (reprenant les règles de `CLAUDE.md` : palette exacte, personnage fictif, aucun texte, style 2D peint redessinable par code) ; j'ai joint la fiche v3.
+- **Contexte fourni** : à ChatGPT, le prompt et la fiche v3 ; à Claude Code, l'image produite par ChatGPT, gardée dans `docs/references/narratrice-chatgpt-v1.webp`.
+- **Résultat** : `src/personnage.js` redessiné en s'inspirant de la référence, sans la copier : visage ovale affiné vers le menton, yeux en amande avec iris, reflet et trait de cils relevé, sourcils arqués, nez en trait, lèvres colorées, drapé enroulé sous le menton avec plis, coutures des manches, frise mergoum en losanges espacés, jasmin qui suit la tête.
+- **Problèmes** : à la taille de la fiche, les traits épais du pinceau « ink » bouchaient les yeux (taches sombres), puis les sourcils étaient trop épais ; les yeux rieurs faisaient aussi des taches ; la frise était trop serrée.
+- **Correction** : pinceau fin (`inkfine`) pour les cils et les yeux rieurs, sourcils allégés, frise espacée. Vérifié avec des zooms (`--crop`). Rendu de la fiche : 2,4 s par image (8 personnages ; un clip en aura un seul).
+- **Leçon** : un outil d'image (ChatGPT) donne vite une bonne direction visuelle ; le code ne peut pas la copier telle quelle, il faut la traduire en formes simples, et vérifier chaque détail en zoomant.
+- **Lien de la conversation ou commit** : [à ajouter : lien de la conversation ChatGPT]
+
+## 2026-12-01 · Claude Code · Essai : la narratrice de ChatGPT utilisée telle quelle
+- **Demande** : ne plus redessiner la narratrice par code, mais utiliser l'image de ChatGPT sans modification.
+- **Contexte fourni** : la fiche ChatGPT (`docs/references/narratrice-chatgpt-v1.webp`).
+- **Méthode** : animation par remplacement. Les 3 bouches de la rangée du bas (fermée, mi-ouverte, ouverte) sont découpées par un script Python et intégrées dans `src/assets-narratrice.js` (fonctionne hors ligne). `narratriceImage()` dans `src/personnage.js` affiche la bouche qui correspond au volume de la voix, avec une respiration très légère. Voix d'essai : `voixFactice()`, en attendant le vrai fichier audio.
+- **Résultat** : `out/stills/t2_00.png`, vidéo d'essai de 6 s `out/essai-narratrice-image.mp4`. Rendu : environ 0,2 s par image, 10 fois plus rapide que la version peinte.
+- **Problèmes** : (1) les 3 poses de ChatGPT n'étaient pas au même endroit (décalages de 14 et 26 px) → réalignement automatique par comparaison des pixels ; (2) le détourage passait par le bas de l'image et effaçait le haut ivoire → découpe plus haute et détourage depuis le haut et les côtés seulement ; (3) liseré blanc autour du personnage → retiré en grande partie.
+- **Limites restantes** : image un peu floue en grand (environ 400 px de large agrandis 2,5 fois) ; la tête bouge très légèrement entre deux bouches ; pas de clignement des yeux ; fin pointillé clair au bord du voile. Solution prévue : demander à ChatGPT des images séparées, en haute résolution, sur fond transparent, dont une avec les yeux fermés.
+- **Lien de la conversation ou commit** : [à ajouter]
+- **Décision** : je garde l'image de ChatGPT telle quelle. Pourquoi : elle est plus fidèle à ce que je voulais que la version peinte, et le rendu est 10 fois plus rapide. `CLAUDE.md` et `RESUME-PROJET.md` mis à jour. Prochaine étape : demander à ChatGPT les images en haute résolution sur fond transparent, avec une version yeux fermés.
+
+## 2026-12-01 · ChatGPT + Claude Code · Narratrice en haute résolution, avec clignement
+- **Demande** : remplacer les images découpées par 4 images séparées que ChatGPT a produites avec mon prompt (bouche fermée, mi-ouverte, ouverte, yeux fermés ; fond transparent ; 1360 × 1500 px).
+- **Contexte fourni** : les 4 images (originaux dans `docs/references/narratrice-*.webp`).
+- **Résultat** : images réalignées sur « bouche fermée » et réduites à 1100 px de haut (`assets/narratrice/`, `src/assets-narratrice.js`). Ajout du clignement : l'image « yeux fermés » s'affiche environ 0,17 s toutes les 3 à 5 s, seulement quand la bouche est fermée. Image nette, plus de liseré blanc. Vidéo d'essai : `out/essai-narratrice-image.mp4` ; environ 0,1 à 0,2 s par image.
+- **Problèmes** : même avec la consigne « même position », ChatGPT a décalé les images de 2 à 14 px → réalignement automatique sur la silhouette. Le premier clignement tombait pendant la parole, donc il était sauté → réglage `decalageCligne` pour le placer dans une pause (avec la vraie voix, il faudra le recaler sur les silences). Le bas du buste apparaissait → personnage descendu sous le bord de l'image.
+- **Limite** : avec les yeux fermés, la tête bouge très légèrement (environ 10 px) ; à peine visible sur 4 images.
+- **Lien de la conversation ou commit** : [à ajouter : lien de la conversation ChatGPT]

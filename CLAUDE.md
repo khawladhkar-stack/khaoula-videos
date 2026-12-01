@@ -54,8 +54,8 @@ Professionnelle, académique, moderne et culturelle ; patrimoine tunisien et él
 ### Personnages
 
 - **Vidéo 2 seulement** : Clawd joue Claude, mon assistant IA. Il garde ses couleurs : c'est une exception assumée.
-- **Vidéos 1 et 3** : pas de Clawd. Propose-moi d'abord 2 ou 3 idées de personnage original, simple et cohérent avec KHAOULA, ou une version sans personnage. Attends mon choix avant de coder. Mets le nouveau personnage dans son propre fichier (par exemple `src/personnage.js`).
-- Aucune représentation réaliste d'une personne réelle, aucun logo ni mascotte d'une autre marque.
+- **Vidéos 1 et 3** : pas de Clawd. Le personnage est une **narratrice tunisienne voilée, fictive, dessinée par ChatGPT et utilisée telle quelle** (choix du 1er déc.) : ne la redessine pas et ne modifie pas ses images. Images dans `assets/narratrice/` et `src/assets-narratrice.js` ; référence `docs/references/narratrice-chatgpt-v1.webp`. Elle parle par animation de remplacement : `narratriceImage()` dans `src/personnage.js` affiche la bouche (fermée, mi-ouverte, ouverte) selon le volume de la voix. C'est une exception assumée à la règle « tout peindre au pinceau » du guide. La version peinte (`narratrice()`) reste dans le fichier comme itération abandonnée.
+- Aucune représentation réaliste d'une personne réelle (ni avatar, ni photo d'une vraie personne), aucun logo ni mascotte d'une autre marque.
 
 ### Texte
 

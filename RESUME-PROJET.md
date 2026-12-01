@@ -39,7 +39,7 @@ Synthèse des échanges du 23 au 30 novembre 2026 avec Claude (chat), pour déma
 | --- | --- | --- | --- |
 | 1 | Présentation | 2 min 15 | Recherche d'emploi alliant **audit et IA** ; image professionnelle |
 | 2 | Processus de création | 2 min 45 | La plus longue, car le processus pèse autant que le résultat ; produite **en dernier** |
-| 3 | La Tunisie : culture et tradition culinaire | 2 min | Patrimoine vivant, plus de motifs tunisiens |
+| 3 | La Tunisie : culture, tradition culinaire et artisanat | 2 min | Patrimoine vivant, plus de motifs tunisiens |
 | | **Total** | **7 min** | |
 
 - **Projet phare de la vidéo 1** : fiches de constat produites à partir de rapports d'audit publics (Vérificateur général du Québec). Chaîne : rapport PDF → conversion en Markdown avec une bibliothèque GitHub → scripts Python écrits avec l'IA → fiches de constat. Données publiques seulement.
@@ -118,13 +118,27 @@ Synthèse des échanges du 23 au 30 novembre 2026 avec Claude (chat), pour déma
 
 ## 5. Points encore ouverts
 
-- [ ] Vidéo 3 : confirmer ou compléter le sujet (mon premier message s'était arrêté après « et… »).
-- [ ] Vidéo 1 : photo de moi, personnage stylisé ou aucune image de moi ?
-- [ ] Nom de la bibliothèque GitHub utilisée pour la conversion PDF → Markdown (à citer).
+- [x] Vidéo 3 : la Tunisie — culture, tradition culinaire **et artisanat** (décidé le 1er déc.).
+- [x] Vidéo 1 : un **avatar de moi** (décidé le 1er déc.).
+- [x] Personnage des vidéos 1 et 3 : **narratrice tunisienne voilée, fictive, dessinée par ChatGPT et utilisée telle quelle**, animée par remplacement de bouches (décidé le 1er déc.). Chemin : avatar réaliste de moi (abandonné) → narratrice peinte par code v1 à v4 → image ChatGPT gardée telle quelle.
+- [ ] Demander à ChatGPT les images de la narratrice en haute résolution, sur fond transparent, même position : bouche fermée, mi-ouverte, ouverte, et yeux fermés (pour le clignement).
+- [x] Design System de référence : **celui de Claude (v1)** (décidé le 1er déc.). La proposition de ChatGPT peut être citée comme itération comparée.
+- [x] Conversion PDF → Markdown : **pymupdf4llm** (bibliothèque Python de PyMuPDF), à citer dans le README.
 - [ ] Choix de l'outil de voix synthétique.
 - [ ] Choix du logiciel de montage.
-- [ ] Personnage original des vidéos 1 et 3.
 - [ ] Musique : source et licence.
+
+---
+
+### Réponses du 1er décembre 2026
+
+- **Outils** : j'ai accès à **GitHub Copilot** (offre étudiante), en plus de Claude et ChatGPT. Comparer deux outils sur une même tâche pourra servir d'itération.
+- **Design System** : ChatGPT m'a déjà proposé un fichier de Design System, à comparer avec la v1 faite avec Claude.
+- **Livrables** : `Design-System.html`, `README.md` et les traces du processus vont dans le dépôt `khaoula-videos`.
+- **Projets à montrer dans la vidéo 1** :
+  - *Fiches de constats d'audit assistées par LLM* (projet phare) : 3 rapports publics (VGQ, Commission municipale – Rawdon, AMP – CHUM), deux prompts et un fichier de contexte. Sans contexte (niveau A), l'IA attribue une cause que le rapport ne donne pas ; avec contexte (niveau C), elle retrouve le découpage humain. Rawdon : 3 constats sur 3 retrouvés ; relevé manuel de 20 à 35 min. Formule clé : « Les prompts et le contexte produisent, le rapport sert à vérifier, l'auditrice valide. »
+  - *Accidents routiers au Québec 2016-2022* (second exemple) : 886 795 accidents SAAQ, 9 scripts Python reproductibles, jusqu'au tableau de bord.
+- **Motion design** : le dossier `Motion-Design/` contient `editing-os-v3.zip`, le kit « Editing OS » (licence MIT, basé sur HyperFrames de HeyGen) : transcription, coupe des silences, cartes animées avec texte. Utile pour l'avatar qui parle (vidéo 1) et les écrans de la vidéo 2. À adapter : format vertical 1080 × 1920 à 30 i/s → 1920 × 1080 à 24 i/s ; installation de la transcription pour Windows ; charte KHAOULA dans `donnees/charte.json`. Proposition : le décompresser à côté du dépôt (`Documents\editing-os`) et ne pas committer le zip.
 
 ---
 

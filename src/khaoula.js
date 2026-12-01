@@ -64,3 +64,15 @@ function zellige(x, y, w, h, o = {}) {
     });
   }
 }
+
+// ---------- Jasmin ----------
+// Petite fleur blanche à cinq pétales (ivoire), cœur or. r = rayon de la fleur, rot = rotation.
+function jasmin(x, y, r, o = {}) {
+  const rot = o.rot ?? 0, col = o.couleur ?? KH.ivoire, sw = o.trait ?? Math.max(.3, r * .04);
+  for (let i = 0; i < 5; i++) {
+    const a = rot + i * TAU / 5 - Math.PI / 2;
+    paint(ellPts(x + Math.cos(a) * r * .55, y + Math.sin(a) * r * .55, r * .5, r * .3, 12, 0, a),
+      { wash: col, ink: o.encre ?? mixCol(KH.encre, col, .4), sw });
+  }
+  paint(ellPts(x, y, r * .2, r * .2, 10), { wash: KH.or, ink: null });
+}
