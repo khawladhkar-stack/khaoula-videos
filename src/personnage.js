@@ -154,7 +154,8 @@ function narratrice(x, y, u, o = {}) {
 // ---------- Version image : la narratrice dessinée par ChatGPT, utilisée telle quelle ----------
 // Animation par remplacement : on affiche l'image de bouche qui correspond au volume de la voix.
 // Images : src/assets-narratrice.js (NARR_IMG : bouche0, bouche1, bouche2, yeux), d'après docs/references/narratrice-*.webp.
-//   narratriceImage(x, y, h, { bouche, t })   (x, y) = milieu du bas de l'image ; h = hauteur à l'écran en px
+//   narratriceImage(x, y, h, { bouche, t, alpha, dy })   (x, y) = milieu du bas de l'image ; h = hauteur à l'écran en px ;
+//   alpha 0..1 pour un fondu d'entrée ; dy décalage vertical (px)
 const _narrTex = {};
 function _texNarr(nom) {
   const img = NARR_IMG[nom];
@@ -171,7 +172,10 @@ function narratriceImage(x, y, h, o = {}) {
   const w = h * g.width / g.height;
   const souffle = Math.sin(t * TAU * .25) * h * .004;                       // respiration : très léger
   const sy = 1 + Math.sin(t * TAU * .25) * .004;
-  image(g, x - w / 2, y - h * sy + souffle, w, h * sy);
+  const al = clamp(o.alpha ?? 1); if (al <= 0) return;
+  if (al < 1) tint(255, 255 * al);
+  image(g, x - w / 2, y - h * sy + souffle + (o.dy || 0), w, h * sy);
+  if (al < 1) noTint();
 }
 // Voix factice pour les essais (avant d'avoir le vrai fichier audio) : syllabes ~4,5 par seconde, avec des pauses.
 function voixFactice(t) {

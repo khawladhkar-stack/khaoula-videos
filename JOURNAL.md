@@ -49,7 +49,7 @@ Modèle :
   - Planche d'essai `src/scenes/essai-khaoula.js` (boucle `khaoula`) : or sur bleu nuit à gauche, bleu nuit sur ivoire à droite. Image : `out/stills/t1_00.png`. **1,6 s par image**, sous la limite, grâce aux lignes et aplats sans aquarelle.
 - **Problème** : la démo du kit est 3 fois trop lente pour mon portable ; 7 minutes de vidéo prendraient environ 14 h de rendu avec ce style de fond.
 - **Correction** : motifs en lignes fines et fonds en aplat ; rendre seulement les moments forts, avec `--frames --workers=2` pour les longs rendus.
-- **Lien de la conversation ou commit** : [à ajouter après validation]
+- **Validation** : clip validé par Khaoula le 1er décembre 2026.
 
 ## 2026-12-01 · Claude Code · Relecture de l'énoncé, questions et ressources
 - **Demande** : prendre connaissance de l'énoncé (`Projet de fin de session - LLM.pdf`) et me poser des questions ; puis lire mes deux présentations et m'expliquer le dossier `Motion-Design`.
@@ -70,7 +70,7 @@ Modèle :
 - **Résultat** : `src/personnage.js` (fonction `narratrice()`, expressions `accueillante`, `attentive`, `souriante`, `fiere`, respiration, clignements, `boucheVoix()` pour suivre le volume de la voix) ; `jasmin()` ajouté à `src/khaoula.js` ; fiche `src/scenes/fiche-narratrice.js` (boucle `narratrice`). Image : `out/stills/t1_00.png`, environ 1,7 s par image.
 - **Problème** : 1re version, filet or coupé à droite du visage et vue de trois-quarts presque identique à la vue de face.
 - **Correction** : filet or redessiné comme un contour fermé ; visage plus décalé et plus étroit en trois-quarts. Reste à juger avec Khaoula : expressions encore peu différentes, petit point parasite près de la joue en trois-quarts.
-- **Lien de la conversation ou commit** : [à ajouter après validation]
+- **Validation** : clip validé par Khaoula le 1er décembre 2026.
 - **Itération v2 (même jour), à ma demande « expressions plus marquées »** : chaque expression a maintenant sa forme propre. Souriante : yeux rieurs en arcs, bouche ouverte avec dents. Attentive : sourcils hauts relevés au centre, grands yeux, regard de côté, tête penchée. Fière : paupières mi-closes, sourcils bas vers le nez, menton relevé. Accueillante : large sourire entrouvert. Correction aussi : en trois-quarts, l'œil proche sortait du visage (c'était le point parasite) ; la « bouche 0 » de la fiche n'était pas fermée. La fiche de 8 narratrices prend 2,2 s par image ; un clip n'en montrera qu'une, donc beaucoup moins.
 - **Itération v3 (même jour), à ma demande « voile plus fin, pas très ample sur le visage »** : contour de la tête resserré (largeur 6,4u → 5,1u, hauteur 7,2u → 6u), drapé moins large (épaules du voile 9,8u → 8u), plis, broche et jasmin rapprochés. Problème apparu : le bandeau du front dépassait du voile avec des coins carrés → bandeau raccourci. Le jasmin flottait hors du voile → recalé. Reste : quand la tête penche (souriante, fière), la 2e fleur de jasmin touche le haut du front. Rendu : 1,5 s par image pour la fiche.
 
@@ -100,3 +100,22 @@ Modèle :
 - **Problèmes** : même avec la consigne « même position », ChatGPT a décalé les images de 2 à 14 px → réalignement automatique sur la silhouette. Le premier clignement tombait pendant la parole, donc il était sauté → réglage `decalageCligne` pour le placer dans une pause (avec la vraie voix, il faudra le recaler sur les silences). Le bas du buste apparaissait → personnage descendu sous le bord de l'image.
 - **Limite** : avec les yeux fermés, la tête bouge très légèrement (environ 10 px) ; à peine visible sur 4 images.
 - **Lien de la conversation ou commit** : [à ajouter : lien de la conversation ChatGPT]
+
+## 2026-12-01 · Claude Code · Storyboard de l'ouverture de la vidéo 1
+- **Demande** : écrire le storyboard de l'ouverture de la vidéo 1.
+- **Contexte fourni** : `CLAUDE.md` (style, mouvement, zones de titre), `ANIMATION_GUIDE.md` (format du storyboard, « lectures » minutées), la narratrice validée.
+- **Résultat** : `storyboards/v1-01-ouverture.md`, 16 s en 4 plans : zellige qui naît (zone du logo au centre), arche qui s'ouvre de la nuit vers l'ivoire, narratrice qui présente Khaoula (zone du titre à gauche), sortie au pinceau. Chaque plan a ses lectures minutées et sa transition.
+- **Problème** : la narratrice ne peut ni bouger la tête ni faire de geste (on ne modifie pas ses images) → l'action vient du décor (zellige, arche, jasmin) et de sa parole.
+- **Correction** : en attente de validation ; 3 questions posées (phrase, fond du plan C, clip suivant).
+
+## 2026-12-01 · Claude Code · Clip v1-01-ouverture (16 s)
+- **Demande** : construire l'ouverture de la vidéo 1 après validation du storyboard (phrase validée, fond ivoire, clip suivant : projet phare).
+- **Contexte fourni** : `storyboards/v1-01-ouverture.md` validé, `CLAUDE.md`, la narratrice.
+- **Résultat** : `src/scenes/v1-01-ouverture.js` ; `arche()` et `archePts()` ajoutés à `src/khaoula.js` ; `narratriceImage()` accepte un fondu (`alpha`) et un décalage (`dy`) ; `src/config.js` réglé à 16 s et 72 bpm ; `studio.html` charge la scène à la place de la démo. Vidéo : `out/v1-01-ouverture.mp4` (384 images, environ 0,26 s par image, rendu en moins de 2 minutes).
+- **Problèmes et corrections** :
+  - Le fond bleu nuit disparaissait sur certaines images pendant l'apparition du zellige (écran ivoire avec une ellipse bleue). Essais : fond sorti de la caméra, puis petites étoiles ignorées ; le défaut changeait de place → défaut aléatoire de p5.brush. Correction : fond bleu nuit posé en aplat uni sans p5.brush (rendu identique). Les étoiles de moins de 12 px ne sont plus peintes.
+  - Le grand cadre en arche passait sur le visage de la narratrice → arche plus petite, centrée sur elle : elle se tient dans la porte, et le tiers gauche reste libre pour le titre.
+  - Jasmin trop petit, puis contour trop épais (taches brunes) → fleurs plus grandes, contour fin or pâle.
+  - Le coup de pinceau final couvrait trop tôt, en brun → plus lent et plus clair.
+- **Écart avec le storyboard** : la narratrice est dans une arche à droite au lieu d'un cadre sur toute l'image.
+- **Validation** : clip validé par Khaoula le 1er décembre 2026.

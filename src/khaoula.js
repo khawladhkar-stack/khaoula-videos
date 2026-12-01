@@ -48,10 +48,11 @@ function zellige(x, y, w, h, o = {}) {
     const k = clamp((app * dmax - Math.hypot(px - cx, py - cy)) / (s * 1.5));   // 0 → 1 quand l'onde arrive
     if (k <= 0) continue;
     const r = R * easeOut(k);
+    if (r < 12) continue;                                    // étoile encore trop petite : la peindre dérègle p5.brush
     boilSeed(`${cle}:${i},${j}`);
     paint(starPts(px, py, r, inner, 8, -Math.PI / 2), { ink: col, sw, br: 'inkfine' });
     // petite étoile intérieure : donne la finesse du zellige sans alourdir
-    paint(starPts(px, py, r * .42, inner, 8, -Math.PI / 2 + Math.PI / 8), { ink: col, sw: sw * .7, br: 'inkfine' });
+    if (r * .42 >= 12) paint(starPts(px, py, r * .42, inner, 8, -Math.PI / 2 + Math.PI / 8), { ink: col, sw: sw * .7, br: 'inkfine' });
   }
   // les cœurs rouges : quelques étoiles choisies de façon stable (hash), jamais beaucoup
   const n = o.coeur ?? 0;
@@ -75,4 +76,35 @@ function jasmin(x, y, r, o = {}) {
       { wash: col, ink: o.encre ?? mixCol(KH.encre, col, .4), sw });
   }
   paint(ellPts(x, y, r * .2, r * .2, 10), { wash: KH.or, ink: null });
+}
+
+// ---------- Arche tunisienne (arc outrepassé, à la manière des portes de Sidi Bou Saïd) ----------
+// archePts(cx, base, w, h) : contour fermé (les deux pieds posés sur la ligne y = base), pour paint() ou irisShape().
+// archeChemin(...) : le même contour, ouvert (pied gauche → sommet → pied droit), pour inkLine().
+function archeChemin(cx, base, w, h, n = 28) {
+  const r = w / 2, ouv = .35, sy = base - (h - r), px = r * Math.cos(ouv);
+  const P = [[cx - px, base], [cx - px, sy + r * Math.sin(ouv)]];
+  for (let i = 1; i < n; i++) { const a = Math.PI + ouv - i / n * (Math.PI + 2 * ouv); P.push([cx + Math.cos(a) * r, sy - Math.sin(a) * r]); }
+  P.push([cx + px, sy + r * Math.sin(ouv)], [cx + px, base]);
+  return P;
+}
+const archePts = (cx, base, w, h) => archeChemin(cx, base, w, h);
+// arche(cx, base, w, h, { couleur, trait, double, clous, trace, cle })
+//   trace : 0..1, le contour se dessine depuis les deux pieds jusqu'au sommet
+//   double : écart (px) d'un second filet intérieur ; clous : petits clous dorés le long de l'arc
+function arche(cx, base, w, h, o = {}) {
+  const col = o.couleur ?? KH.or, sw = o.trait ?? 1.2, k = clamp(o.trace ?? 1), cle = o.cle ?? 'arche';
+  if (k <= 0) return;
+  const filet = (P, s) => {
+    const m = Math.floor(P.length / 2), g = P.slice(0, m + 1), d = P.slice(m).reverse();
+    const coupe = Q => Q.slice(0, Math.max(2, Math.ceil(Q.length * k)));
+    inkLine(coupe(g), s, col, 'ink', .5); inkLine(coupe(d), s, col, 'ink', .5);
+  };
+  boilSeed(cle);
+  filet(archeChemin(cx, base, w, h), sw);
+  if (o.double) filet(archeChemin(cx, base, w - 2 * o.double, h - o.double), sw * .6);
+  if (o.clous && k >= 1) {
+    const P = archeChemin(cx, base, w - (o.double || 0), h - (o.double || 0) / 2, 18).slice(2, -2);
+    for (const [x, y] of P) paint(ellPts(x, y, sw * 2.2, sw * 2.2, 10), { wash: col, ink: null });
+  }
 }
