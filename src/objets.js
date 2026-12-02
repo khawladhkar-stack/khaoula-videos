@@ -197,3 +197,57 @@ function flocons(t, n, o = {}) {
     paint(ellPts(x, y, r * a, r * a, 8), { wash: KH.ivoire, ink: null });
   }
 }
+
+// ---------- Objets des données (v1-06, v1-07) ----------
+//   tableauDeBord(cx, base, w, h, { barres, grille, courbe, rouge, t, cle })
+//       un cadre en arche avec trois graphiques muets ; barres, grille, courbe : 0..1 (construction) ; rouge : 0..1 (la case la plus grave)
+//       renvoie { caseRouge: [x, y], barreRouge: [x, y] } pour y accrocher un fil
+//   brosse(x, y, s, { angle, cle })  une brosse qui balaie
+const DB_ROUGE = { ligne: 4, col: 7 };                       // la case rouge (mois × heure) et sa barre
+function tableauDeBord(cx, base, w, h, o = {}) {
+  const cle = o.cle ?? 'db', kb = clamp(o.barres ?? 1), kg = clamp(o.grille ?? 1), kc = clamp(o.courbe ?? 1), kr = clamp(o.rouge ?? 0), t = o.t ?? T;
+  boilSeed(cle + ':fond');
+  paint(archePts(cx, base, w, h), { wash: mixCol(KH.ivoire, KH.bleuNuit, .04), ink: null });
+  arche(cx, base, w, h, { trait: Math.max(.8, w / 600), double: w * .015, cle: cle + ':cadre' });
+  const x0 = cx - w * .4, x1 = cx + w * .4, top = base - h + w * .45, bas = base - h * .08;
+  // la courbe (par année), en haut
+  if (kc > 0) {
+    const P = []; for (let i = 0; i <= 6; i++) P.push([lerp(x0, x1, i / 6), top + h * .05 + (hash(i * 2.3) - .5) * h * .06]);
+    const n = Math.max(2, Math.ceil(P.length * kc)); boilSeed(cle + ':courbe'); inkLine(P.slice(0, n), Math.max(.8, w / 400), KH.or, 'ink', .5);
+    P.slice(0, n).forEach(([x, y]) => paint(ellPts(x, y, w * .006, w * .006, 8), { wash: KH.bleuNuit, ink: null }));
+  }
+  // les barres (par heure), en bas à gauche
+  const nb = 12, bx0 = x0, bx1 = cx - w * .04, bw = (bx1 - bx0) / nb * .7, haut = h * .3;
+  let barreRouge = null;
+  for (let i = 0; i < nb; i++) {
+    const v = .25 + .75 * Math.pow(Math.sin((i + 1) / (nb + 1) * Math.PI * 1.15), 2) * (.7 + .3 * hash(i * 3.3));
+    const q = easeOut(clamp(kb * nb - i)); if (q <= 0) continue;
+    const bxx = lerp(bx0, bx1, i / nb), bh = haut * v * q;
+    boilSeed(cle + ':b' + i);
+    paint(rectPts(bxx, bas - bh, bw, bh), { wash: i === DB_ROUGE.col && kr > 0 ? mixCol(KH.bleuNuit, KH.rouge, .5 * kr) : KH.bleuNuit, ink: null });
+    if (i === DB_ROUGE.col) barreRouge = [bxx + bw / 2, bas - bh];
+  }
+  // la grille (mois × heure), en bas à droite
+  const gx0 = cx + w * .04, gx1 = x1, gy0 = bas - haut, rows = 6, cols = 10, cw = (gx1 - gx0) / cols, ch = haut / rows;
+  let caseRouge = null;
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+    const idx = r * cols + c, q = clamp(kg * rows * cols - idx); if (q <= 0) continue;
+    const v = hash(idx * 1.7 + 4), estRouge = r === DB_ROUGE.ligne && c === DB_ROUGE.col;
+    const col = estRouge && kr > 0 ? mixCol(KH.bleuNuit, KH.rouge, kr) : mixCol(KH.ivoire, KH.bleuNuit, .15 + .7 * v);
+    const x = gx0 + c * cw, y = gy0 + r * ch;
+    boilSeed(cle + ':g' + idx);
+    paint(rectPts(x + cw * .08, y + ch * .08, cw * .84 * q, ch * .84), { wash: col, ink: null });
+    if (estRouge) caseRouge = [x + cw / 2, y + ch / 2];
+  }
+  if (kr > 0 && caseRouge) glow(caseRouge[0], caseRouge[1], cw * 2.5, KH.rouge, .2 * kr * (.7 + .3 * Math.sin(t * 5)));
+  return { caseRouge, barreRouge };
+}
+function brosse(x, y, s, o = {}) {
+  const cle = o.cle ?? 'brosse', a = o.angle ?? 0;
+  push(); translate(x, y); rotate(a);
+  boilSeed(cle);
+  paint(rrPts(-s * .12, -s * 1.2, s * .24, s * .9, s * .1), { wash: mixCol(KH.or, KH.encre, .25), ink: KH.encre, sw: 1 });   // manche
+  paint(rrPts(-s * .45, -s * .32, s * .9, s * .26, s * .06), { wash: KH.bleuNuit, ink: KH.encre, sw: 1 });                 // tête
+  for (let i = 0; i < 7; i++) { const bx = -s * .38 + i * s * .127; inkLine([[bx, -s * .06], [bx + Math.sin(i) * s * .03, s * .12]], 1, KH.encre, 'inkfine', 0); }
+  pop();
+}

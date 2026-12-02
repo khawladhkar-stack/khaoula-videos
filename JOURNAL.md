@@ -187,3 +187,29 @@ Modèle :
   - Une ellipse bleu clair apparaissait à 8,9 s : un voile ivoire dessiné en aplat passait **sous** les formes peintes par p5.brush (qui s'affichent par-dessus) → le passage de l'ivoire au bleu nuit se fait dans la couleur du fond lui-même, et la zone calme n'est peinte qu'une fois la nuit installée.
 - **Bilan de la vidéo 1** : 5 clips, 85 s d'animation (16 + 18 + 18 + 19 + 14).
 - **Validation** : clip validé par Khaoula le 1er décembre 2026.
+
+## 2026-12-01 · Claude Code · Script complet de la vidéo 1
+- **Demande** : terminer la vidéo 1 (et non passer à la vidéo 3) ; première étape : le script complet.
+- **Constat** : l'animation est finie, mais pas la vidéo. Les 5 clips font 85 s et leurs phrases environ 160 mots (70 s de voix), pour une vidéo visée de 2 min 15. Il manque aussi la voix réelle, la synchronisation des bouches, la musique et le montage.
+- **Contexte fourni** : les 5 storyboards validés, mes deux présentations, `CLAUDE.md`.
+- **Résultat** : `scripts/v1-script.md` : déroulé en 7 clips (2 nouveaux : `v1-06-donnees` sur le second projet, `v1-07-atouts` sur ce que j'apporte), 239 mots pour 2 min, texte complet de la voix, tableau des titres à poser au montage avec leur minutage et leur zone.
+- **Choix proposé** : 2 min au lieu de 2 min 15 (total des trois vidéos d'environ 6 min 45, toujours dans la fourchette 6 à 8 min de l'énoncé).
+- **En attente** : validation (nouveaux clips, durée, textes des sections 4 et 6).
+
+## 2026-12-01 · Claude Code · Script validé, storyboards v1-06 et v1-07
+- **Décisions** : script de la vidéo 1 validé (deux nouveaux clips, durée de 2 min, textes validés).
+- **Résultat** : `storyboards/v1-06-donnees.md` (20 s : pluie de points dans 7 colonnes, flot à travers 5 étapes, tableau de bord muet avec une case rouge, retour au parchemin) et `storyboards/v1-07-atouts.md` (15 s : pont d'or entre l'audit et les données, puis encadrer, vérifier, documenter).
+- **Choix** : raccords exacts avec les clips voisins (v1-06 part et revient sur l'image de fin de v1-03, car v1-04 commence ainsi ; v1-07 part et revient sur l'or pâle) ; réemploi des objets déjà vus pour que le spectateur les reconnaisse.
+- **En attente** : validation des deux storyboards.
+
+## 2026-12-01 · Claude Code · Clips v1-06-donnees (20 s) et v1-07-atouts (15 s)
+- **Demande** : construire les deux nouveaux clips après validation de leurs storyboards.
+- **Contexte fourni** : `storyboards/v1-06-donnees.md`, `storyboards/v1-07-atouts.md`, `scripts/v1-script.md`, ma présentation sur les accidents routiers.
+- **Résultat** :
+  - `src/scenes/v1-06-donnees.js` : le parchemin s'envole ; une pluie de points remplit 7 colonnes ; un flot traverse 5 stations (loupe, graphique, brosse qui balaie les points erronés, presse, cadre) et ressort rangé ; un tableau de bord muet se construit (barres, grille, courbe), une case rouge et un fil vers sa barre ; le tableau se range, le parchemin revient au centre (raccord avec v1-04).
+  - `src/scenes/v1-07-atouts.js` : pont d'or entre les objets de l'audit et ceux des données ; l'étoile de l'IA encadrée par une grille de zellige, qui la retient quand elle pousse ; la loupe et le fil vers la source ; pages, dossier, sceau ; arche de lumière or pâle plein écran (raccord avec v1-05).
+  - `src/objets.js` : `tableauDeBord()`, `brosse()`.
+  - Vidéos : `out/v1-06-donnees.mp4`, `out/v1-07-atouts.mp4`.
+- **Problèmes et corrections** : les socles des colonnes et les stations restaient visibles jusqu'à la fin de v1-06, ce qui cassait le raccord avec v1-04 → ils s'effacent avant le retour du parchemin. Dans v1-07, le fil de vérification traversait le cadre de l'étoile ; le courber davantage ne suffisait pas → l'étoile encadrée monte et rapetisse pendant la vérification, pour laisser la place au fil.
+- **Bilan** : la vidéo 1 compte 7 clips, soit 2 min d'animation, dans l'ordre du montage : v1-01, v1-02, v1-03, v1-06, v1-04, v1-07, v1-05.
+- **Validation** : clips validés par Khaoula le 1er décembre 2026.

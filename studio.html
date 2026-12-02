@@ -41,10 +41,12 @@
 <script src="src/scenes/v1-03-contexte.js"></script>
 <script src="src/scenes/v1-04-parcours.js"></script>
 <script src="src/scenes/v1-05-conclusion.js"></script>
+<script src="src/scenes/v1-06-donnees.js"></script>
+<script src="src/scenes/v1-07-atouts.js"></script>
 <script>
   // Clip en cours (la vidéo principale du studio) : sa durée doit correspondre à PROJECT.duration dans src/config.js.
   // Chaque clip reste rendable à tout moment avec --loop=<nom du clip>.
-  shots([[0, (t) => LOOPS['v1-05-conclusion'](t)]]);
+  shots([[0, (t) => LOOPS['v1-07-atouts'](t)]]);
 </script>
 <script>
   // Open studio.html?loop=emotions (or views) to scrub a standalone loop instead of the video.
