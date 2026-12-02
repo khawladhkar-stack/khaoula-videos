@@ -5,7 +5,8 @@
 //   rouleaux(x, y, w, { t, cle })              deux rouleaux qui tournent (le script de conversion)
 //   parchemin(x, y, w, { deroule, cle })       le fichier de contexte : roulé (0) ou déroulé (1)
 //   etoileIA(x, y, r, { t, eclat, cle })       l'IA : grande étoile de zellige or (sans logo)
-//   fiche(x, y, w, h, { cle })                 une fiche de constat : 4 bandes (critère, cause, conséquence, recommandation)
+//   fiche(x, y, w, h, { erreur, enTrop, cle }) une fiche de constat : 4 bandes (critère, cause, conséquence, recommandation)
+//   ficheVide(x, y, w, h, { allume, cle })     silhouette en pointillés (place attendue)
 //   sceau(x, y, r, { cle })                    sceau de validation (or, étoile, cœur rouge)
 //   loupe(x, y, r, { cle })
 
@@ -98,7 +99,21 @@ function fiche(x, y, w, h, o = {}) {
     paint(rrPts(x - w * .38, by - h * .055, w * .76, h * .11, h * .03), { wash: mixCol(KH.ivoire, KH.bleuNuit, .08 + .04 * i), ink: null });
     paint(ellPts(x - w * .3, by, h * .022, h * .022, 8), { wash: KH.or, ink: null });
     inkLine([[x - w * .22, by], [x + w * (.28 - .08 * (i % 2)), by]], sw * .5, ENCRE_PALE(), 'inkfine', .4);
+    // erreur : un fin contour rouge autour d'une bande (o.erreur = numéro de la bande)
+    if (o.erreur === i) paint(rrPts(x - w * .41, by - h * .075, w * .82, h * .15, h * .04), { ink: KH.rouge, sw: sw * 1.1 });
   }
+  // fiche entière en erreur (en trop) : contour rouge
+  if (o.enTrop) paint(rrPts(x - w / 2 - w * .03, y - h / 2 - w * .03, w * 1.06, h + w * .06, w * .06), { ink: KH.rouge, sw: sw * 1.2 });
+}
+// silhouette de fiche en pointillés or (une place attendue, ex. le corrigé manuel) ; allume 0..1 la fait briller
+function ficheVide(x, y, w, h, o = {}) {
+  const cle = o.cle ?? 'ficheVide', a = clamp(o.allume ?? 0), sw = Math.max(.8, w / 150);
+  if (a > 0) glow(x, y, w * 1.1, KH.or, .35 * a);
+  boilSeed(cle);
+  const P = rrPts(x - w / 2, y - h / 2, w, h, w * .06), Q = [];
+  for (let i = 0; i < P.length; i++) { const p0 = P[i], p1 = P[(i + 1) % P.length], n = Math.max(1, Math.round(Math.hypot(p1[0] - p0[0], p1[1] - p0[1]) / 14));
+    for (let k = 0; k < n; k++) Q.push([lerp(p0[0], p1[0], k / n), lerp(p0[1], p1[1], k / n)]); }
+  for (let i = 0; i + 1 < Q.length; i += 2) inkLine([Q[i], Q[i + 1]], sw, a > .5 ? KH.or : mixCol(KH.or, KH.ivoire, .25), 'inkfine', 0);
 }
 // position d'une bande de fiche (pour y accrocher un fil)
 const ficheBande = (x, y, w, h, i) => [x + w * .38, y - h * .24 + i * h * .17];

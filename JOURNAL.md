@@ -138,3 +138,17 @@ Modèle :
 - **Problèmes et corrections** : les arcs partaient vers le bas (signe inversé dans `arcPt`) → corrigé ; la presse était plus petite que les pages → presse agrandie, la page passe dessous à plat et ressort rangée (vérifié image par image).
 - **Limite** : quand la caméra recule (plan D), les objets sont petits ; le fil or reste lisible.
 - **Validation** : clip validé par Khaoula le 1er décembre 2026.
+
+## 2026-12-01 · Claude Code · Storyboard du clip v1-03 (sans contexte / avec contexte)
+- **Demande** : écrire le storyboard du clip qui compare les essais sans contexte (A) et avec contexte (C).
+- **Contexte fourni** : `CLAUDE.md`, ma présentation (diapos 6, 10, 11), les clips v1-01 et v1-02 validés, `src/objets.js`.
+- **Résultat** : `storyboards/v1-03-contexte.md`, 18 s en écran partagé (gauche sans contexte, droite avec). Résultat 1 (VGQ) : le fil de la cause trouve son paragraphe à droite, retombe à gauche. Résultat 2 (AMP-CHUM) : à gauche 4 fiches pour 2 places, à droite 2 fiches qui s'emboîtent dans le corrigé manuel. Fin : l'arche de droite s'ouvre en grand.
+- **Choix** : toujours montrer d'abord la droite (la règle), puis la gauche (l'erreur), pour une seule lecture à la fois ; mention d'honnêteté proposée (« un seul essai par niveau : des tendances, pas une preuve »).
+- **En attente** : validation et 4 questions (voix, narratrice, clip suivant, mention d'honnêteté).
+
+## 2026-12-01 · Claude Code · Clip v1-03-contexte (18 s)
+- **Demande** : construire le clip sans contexte / avec contexte après validation du storyboard (voix validée, voix seule, mention d'honnêteté au montage, clip suivant : le parcours).
+- **Contexte fourni** : `storyboards/v1-03-contexte.md` validé, ma présentation (diapos 6, 10, 11), `src/objets.js`.
+- **Résultat** : `src/scenes/v1-03-contexte.js` en écran partagé (deux arches sur le bleu nuit). Résultat 1 : à droite le fil de la cause trouve son paragraphe, à gauche il cherche puis retombe, la bande se borde de rouge. Résultat 2 : silhouettes en pointillés du corrigé manuel ; à gauche 4 fiches dont 2 en trop (contour rouge, elles sortent de l'arche), à droite 2 fiches qui s'emboîtent et s'illuminent. Fin : la gauche s'éteint, l'arche de droite s'ouvre en grand sur le parchemin du contexte. `src/objets.js` : `fiche()` accepte `erreur` et `enTrop`, nouvelle `ficheVide()`. Vidéo : `out/v1-03-contexte.mp4` (environ 0,42 s par image).
+- **Problèmes et corrections** : le rapport apparaissait au-dessus des arches avant leur ouverture → il n'arrive qu'une fois les arches ouvertes ; les fiches qui sortent vers le bas restaient visibles au bord → elles descendent plus loin.
+- **Validation** : clip validé par Khaoula le 1er décembre 2026.
