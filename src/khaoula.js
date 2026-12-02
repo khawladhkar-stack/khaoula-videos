@@ -108,3 +108,19 @@ function arche(cx, base, w, h, o = {}) {
     for (const [x, y] of P) paint(ellPts(x, y, sw * 2.2, sw * 2.2, 10), { wash: col, ink: null });
   }
 }
+
+// ---------- Porte bleue cloutée (à la manière de Sidi Bou Saïd) ----------
+// porteBleue(cx, base, w, h, { cle }) : porte en arche bleue, clous en motif, heurtoir et encadrement or.
+function porteBleue(cx, base, w, h, o = {}) {
+  const cle = o.cle ?? 'porte', bleu = mixCol(KH.bleuNuit, KH.ivoire, .22), sw = Math.max(.8, w / 160);
+  boilSeed(cle + ':porte');
+  paint(archePts(cx, base, w, h), { wash: bleu, ink: KH.encre, sw });
+  arche(cx, base, w + w * .14, h + w * .07, { trait: sw * .9, cle: cle + ':cadre' });
+  inkLine([[cx, base - h + w * .5], [cx, base]], sw * .8, KH.encre, 'inkfine', 0);           // les deux battants
+  boilSeed(cle + ':clous');
+  for (let r = 0; r < 6; r++) for (let c = -1; c <= 1; c += 2) for (let k = 0; k < 2; k++) {   // clous en losanges
+    const x = cx + c * w * (.15 + k * .17), y = base - h * .12 - r * h * .1 + (k ? h * .05 : 0);
+    paint(ellPts(x, y, sw * 1.6, sw * 1.6, 8), { wash: KH.encre, ink: null });
+  }
+  paint(ellPts(cx + w * .08, base - h * .42, sw * 2.4, sw * 2.4, 10), { wash: KH.or, ink: null });   // heurtoir
+}

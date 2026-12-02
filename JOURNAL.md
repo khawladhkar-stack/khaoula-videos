@@ -152,3 +152,21 @@ Modèle :
 - **Résultat** : `src/scenes/v1-03-contexte.js` en écran partagé (deux arches sur le bleu nuit). Résultat 1 : à droite le fil de la cause trouve son paragraphe, à gauche il cherche puis retombe, la bande se borde de rouge. Résultat 2 : silhouettes en pointillés du corrigé manuel ; à gauche 4 fiches dont 2 en trop (contour rouge, elles sortent de l'arche), à droite 2 fiches qui s'emboîtent et s'illuminent. Fin : la gauche s'éteint, l'arche de droite s'ouvre en grand sur le parchemin du contexte. `src/objets.js` : `fiche()` accepte `erreur` et `enTrop`, nouvelle `ficheVide()`. Vidéo : `out/v1-03-contexte.mp4` (environ 0,42 s par image).
 - **Problèmes et corrections** : le rapport apparaissait au-dessus des arches avant leur ouverture → il n'arrive qu'une fois les arches ouvertes ; les fiches qui sortent vers le bas restaient visibles au bord → elles descendent plus loin.
 - **Validation** : clip validé par Khaoula le 1er décembre 2026.
+
+## 2026-12-01 · Claude Code · Storyboard du clip v1-04 (parcours)
+- **Demande** : écrire le storyboard du clip sur mon parcours.
+- **Contexte fourni** : `CLAUDE.md` (« Qui je suis »), les clips v1-01 à v1-03 validés.
+- **Résultat** : `storyboards/v1-04-parcours.md`, 19 s en 5 plans autour d'un fil d'or qui avance de gauche à droite : le parchemin de v1-03 devient le fil ; porte bleue de Sidi Bou Saïd et 9 étoiles pour 9 ans d'audit ; médaille du CISA ; traversée vers un Québec d'hiver et l'étoile de l'IA ; nœud entre l'audit et l'IA, porte de lumière.
+- **Choix** : aucune date ni sigle à l'écran (tout au montage) ; arc de couleur chaud → nuit d'hiver → lumière or ; l'étoile de l'IA reprend celle des clips précédents pour être reconnue.
+- **En attente** : validation et 3 questions (voix, narratrice, clip suivant).
+
+## 2026-12-01 · Claude Code · Clip v1-04-parcours (19 s)
+- **Demande** : construire le clip du parcours après validation du storyboard (voix validée, narratrice en petit dans un coin, clip suivant : la conclusion).
+- **Contexte fourni** : `storyboards/v1-04-parcours.md` validé, `CLAUDE.md` (« Qui je suis »).
+- **Résultat** : `src/scenes/v1-04-parcours.js` : le parchemin de v1-03 devient un fil d'or ; porte bleue cloutée, jasmin, registres et 9 étoiles (9 ans d'audit) ; médaille du CISA qui s'accroche et se balance ; mer, nuit d'hiver, neige, toits et étoile de l'IA ; recul, nœud entre la médaille et l'étoile, arche de lumière qui remplit l'écran. Nouveaux : `porteBleue()` (dans `src/khaoula.js`, réutilisable pour la vidéo 3), `registres()`, `medaille()`, `vagues()`, `toits()`, `flocons()` (dans `src/objets.js`). Vidéo : `out/v1-04-parcours.mp4`.
+- **Problèmes et corrections** :
+  - Le fil d'or disparaissait quand il devenait plus long que l'écran (défaut de p5.brush sous la caméra, signalé dans le guide) → fil tracé en morceaux d'environ 600 px.
+  - Le rendu s'est arrêté : un morceau du fil n'avait qu'un seul point → protection ajoutée (fil et vagues).
+  - L'arche de lumière finale ne couvrait qu'une partie de l'écran → elle grandit davantage et se recentre.
+  - Le mur derrière la porte formait un rectangle visible → mur retiré ; toits déplacés pour moins gêner la narratrice ; étoiles des années agrandies.
+- **Validation** : clip validé par Khaoula le 1er décembre 2026.

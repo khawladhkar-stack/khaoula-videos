@@ -139,3 +139,61 @@ function ribbonLine([[ax, ay], [bx, by]], e) {
   const dx = bx - ax, dy = by - ay, d = Math.hypot(dx, dy) || 1, nx = -dy / d * e / 2, ny = dx / d * e / 2;
   return [[ax + nx, ay + ny], [bx + nx, by + ny], [bx - nx, by - ny], [ax - nx, ay - ny]];
 }
+
+// ---------- Objets du parcours (v1-04) ----------
+//   registres(x, y, w, { cle })          pile de registres et de dossiers (l'audit dans le secteur public)
+//   medaille(x, y, r, { rot, cle })       médaille or suspendue par un ruban bleu nuit ; (x, y) = point d'attache
+//   vagues(x0, x1, y, { t, cle })         la mer : lignes or ondulées
+//   toits(x0, x1, base, { cle })          toits simples d'une ville d'hiver, fenêtres éclairées (aucun monument)
+//   flocons(t, n, { cle })                neige, en coordonnées d'écran
+function registres(x, y, w, o = {}) {
+  const cle = o.cle ?? 'registres', h = w * .16, sw = Math.max(.7, w / 180);
+  boilSeed(cle);
+  const cols = [KH.bleuNuit, mixCol(KH.ivoire, KH.or, .25), mixCol(KH.bleuNuit, KH.ivoire, .3), KH.ivoire, KH.bleuNuit];
+  cols.forEach((c, i) => {
+    const dx = (hash(i * 5.1) - .5) * w * .12, ww = w * (1 - i * .05);
+    paint(rrPts(x - ww / 2 + dx, y - (i + 1) * h, ww, h * .92, h * .15), { wash: c, ink: KH.encre, sw });
+    inkLine([[x - ww * .3 + dx, y - (i + .55) * h], [x + ww * .1 + dx, y - (i + .55) * h]], sw * .6, KH.or, 'inkfine', .3);
+  });
+}
+function medaille(x, y, r, o = {}) {
+  const cle = o.cle ?? 'medaille', rot = o.rot ?? 0;
+  push(); translate(x, y); rotate(rot);
+  boilSeed(cle + ':ruban');
+  paint([[-r * .55, 0], [r * .55, 0], [r * .3, r * 1.5], [-r * .3, r * 1.5]], { wash: KH.bleuNuit, ink: KH.encre, sw: 1 });
+  inkLine([[-r * .12, 0], [-r * .06, r * 1.45]], 1, KH.or, 'inkfine', 0); inkLine([[r * .12, 0], [r * .06, r * 1.45]], 1, KH.or, 'inkfine', 0);
+  sceau(0, r * 2.3, r, { cle: cle + ':disque' });
+  pop();
+}
+function vagues(x0, x1, y, o = {}) {
+  const t = o.t ?? T, cle = o.cle ?? 'vagues';
+  for (let l = 0; l < 3; l++) {
+    boilSeed(cle + l);
+    const P = []; for (let x = x0; x <= x1; x += 30) P.push([x, y + l * 34 + Math.sin(x * .02 + t * 1.6 + l) * 9]);
+    if (P.length > 1) inkLine(P, 1.4 - l * .3, mixCol(KH.or, KH.ivoire, l * .25), 'inkfine', .5);
+  }
+}
+function toits(x0, x1, base, o = {}) {
+  const cle = o.cle ?? 'toits', sombre = mixCol(KH.bleuNuit, KH.encre, .55);
+  let x = x0, i = 0;
+  while (x < x1) {
+    const w = 120 + hash(i * 3.7) * 110, h = 110 + hash(i * 1.9) * 150, pente = 50 + hash(i * 7.3) * 50;
+    boilSeed(cle + i);
+    paint([[x, base], [x, base - h], [x + w / 2, base - h - pente], [x + w, base - h], [x + w, base]], { wash: sombre, ink: KH.encre, sw: 1 });
+    paint([[x - 4, base - h + 2], [x + w / 2, base - h - pente], [x + w + 4, base - h + 2], [x + w / 2, base - h - pente + 14]], { wash: KH.ivoire, ink: null });   // neige sur le toit
+    for (let k = 0; k < 2; k++) if (hash(i * 11 + k) > .35) {
+      const fx = x + w * (.25 + k * .35), fy = base - h * .55;
+      paint(rectPts(fx, fy, w * .14, w * .16), { wash: mixCol(KH.or, KH.ivoire, .3), ink: null });
+    }
+    x += w + 10; i++;
+  }
+}
+function flocons(t, n, o = {}) {
+  const a = clamp(o.alpha ?? 1); if (a <= 0) return;
+  boilSeed(o.cle ?? 'flocons');
+  for (let i = 0; i < n; i++) {
+    const x = hash(i * 1.3) * W + Math.sin(t * .8 + i) * 20, y = frac(hash(i * 2.9) + t * (.05 + hash(i) * .05)) * (H + 40) - 20;
+    const r = 3 + hash(i * 4.4) * 4;
+    paint(ellPts(x, y, r * a, r * a, 8), { wash: KH.ivoire, ink: null });
+  }
+}
