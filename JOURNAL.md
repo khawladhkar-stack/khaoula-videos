@@ -170,3 +170,20 @@ Modèle :
   - L'arche de lumière finale ne couvrait qu'une partie de l'écran → elle grandit davantage et se recentre.
   - Le mur derrière la porte formait un rectangle visible → mur retiré ; toits déplacés pour moins gêner la narratrice ; étoiles des années agrandies.
 - **Validation** : clip validé par Khaoula le 1er décembre 2026.
+
+## 2026-12-01 · Claude Code · Storyboard du clip v1-05 (conclusion)
+- **Demande** : écrire le storyboard de la conclusion de la vidéo 1.
+- **Contexte fourni** : `CLAUDE.md`, les clips v1-01 à v1-04 validés.
+- **Résultat** : `storyboards/v1-05-conclusion.md`, 14 s en 4 plans : retour à la lumière et à la narratrice dans son arche ; mot de la fin avec un résumé visuel (médaille, fiche, étoile de l'IA) ; l'arche se referme en bleu nuit pendant que le zellige réapparaît des bords vers le centre ; signature KHAOULA et fondu au bleu nuit.
+- **Choix** : la conclusion fait le chemin inverse de l'ouverture, pour que la vidéo forme une boucle (règle « faire rimer la fin avec le début » du guide).
+- **En attente** : validation et 3 questions (phrase et type de poste, coordonnées, suite avec la vidéo 3).
+
+## 2026-12-01 · Claude Code · Clip v1-05-conclusion (14 s)
+- **Demande** : construire la conclusion de la vidéo 1 après validation du storyboard (phrase validée, coordonnées : LinkedIn, suite : la vidéo 3).
+- **Contexte fourni** : `storyboards/v1-05-conclusion.md` validé, le clip d'ouverture v1-01.
+- **Résultat** : `src/scenes/v1-05-conclusion.js` : la lumière or pâle devient ivoire, l'arche se trace et la narratrice revient ; mot de la fin avec la médaille, la fiche et l'étoile de l'IA en résumé ; la porte lumineuse rétrécit dans la nuit pendant que le zellige revient des bords vers le centre ; cœur rouge au même endroit qu'à l'ouverture ; fondu au bleu nuit. `zellige()` accepte `depuisBords`. Vidéo : `out/v1-05-conclusion.mp4`.
+- **Problèmes et corrections** :
+  - Au début, la forme de l'arche se voyait comme un bloc ivoire sur l'or pâle → le fond de la porte n'est peint qu'au moment où elle rétrécit.
+  - Une ellipse bleu clair apparaissait à 8,9 s : un voile ivoire dessiné en aplat passait **sous** les formes peintes par p5.brush (qui s'affichent par-dessus) → le passage de l'ivoire au bleu nuit se fait dans la couleur du fond lui-même, et la zone calme n'est peinte qu'une fois la nuit installée.
+- **Bilan de la vidéo 1** : 5 clips, 85 s d'animation (16 + 18 + 18 + 19 + 14).
+- **Validation** : clip validé par Khaoula le 1er décembre 2026.

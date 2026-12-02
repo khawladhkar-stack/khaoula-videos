@@ -28,6 +28,7 @@ PAL.ink = KH.encre;
 //     coeur       : nombre d'étoiles (0, 1, 2…) qui reçoivent un petit point rouge au centre
 //     cle         : clé de boilSeed, si plusieurs zelliges dans la même image
 //     apparition  : 0..1, les étoiles se dessinent du centre vers les bords (pour une entrée douce)
+//     depuisBords : true pour que l'apparition aille des bords vers le centre (fermeture)
 function zellige(x, y, w, h, o = {}) {
   const s = o.pas ?? 160, sw = o.trait ?? .7, col = o.couleur ?? KH.or, cle = o.cle ?? 'zellige';
   const app = o.apparition ?? 1;
@@ -45,7 +46,8 @@ function zellige(x, y, w, h, o = {}) {
     etoiles.push([px, py, i, j]);
   }
   for (const [px, py, i, j] of etoiles) {
-    const k = clamp((app * dmax - Math.hypot(px - cx, py - cy)) / (s * 1.5));   // 0 → 1 quand l'onde arrive
+    const dist = Math.hypot(px - cx, py - cy), dd = o.depuisBords ? dmax - dist : dist;   // depuisBords : l'onde va des bords vers le centre
+    const k = clamp((app * dmax - dd) / (s * 1.5));                                      // 0 → 1 quand l'onde arrive
     if (k <= 0) continue;
     const r = R * easeOut(k);
     if (r < 12) continue;                                    // étoile encore trop petite : la peindre dérègle p5.brush
