@@ -58,5 +58,8 @@
     if (t > 14.6) brushWipe((t - 14.6) / 2.8, [mixCol(KH.or, KH.ivoire, .55), mixCol(KH.or, KH.ivoire, .25)]);
   }
 
-  shots([[0, (t) => nuit(t)], [6, (t) => jour(t)]]);
+  // Le clip est enregistré comme boucle nommée : il se rend à tout moment, quel que soit le clip en cours dans studio.html :
+  //   node render.mjs --loop=v1-01-ouverture --clip --out=out/v1-01-ouverture.mp4
+  LOOPS['v1-01-ouverture'] = t => (t < 6 ? nuit(t) : jour(t));
+  LOOPS['v1-01-ouverture'].len = 16;
 })();

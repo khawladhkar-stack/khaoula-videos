@@ -1,0 +1,126 @@
+// objets.js : objets peints réutilisables (documents, outils d'audit), palette KHAOULA. Aucun texte : des traits et des bandes.
+// Chargé après src/khaoula.js.
+//   page(x, y, w, h, { rangee, cle })          une page ; rangee 0 = lignes en désordre, 1 = blocs nets (Markdown)
+//   rapport(x, y, w, h, { ouvert, cle })       un épais rapport (pile + couverture) ; ouvert 0..1 replie la couverture
+//   rouleaux(x, y, w, { t, cle })              deux rouleaux qui tournent (le script de conversion)
+//   parchemin(x, y, w, { deroule, cle })       le fichier de contexte : roulé (0) ou déroulé (1)
+//   etoileIA(x, y, r, { t, eclat, cle })       l'IA : grande étoile de zellige or (sans logo)
+//   fiche(x, y, w, h, { cle })                 une fiche de constat : 4 bandes (critère, cause, conséquence, recommandation)
+//   sceau(x, y, r, { cle })                    sceau de validation (or, étoile, cœur rouge)
+//   loupe(x, y, r, { cle })
+
+const ENCRE_PALE = () => mixCol(KH.encre, KH.ivoire, .55);
+
+function page(x, y, w, h, o = {}) {
+  const k = clamp(o.rangee ?? 0), cle = o.cle ?? 'page', sw = Math.max(.5, w / 260);
+  boilSeed(cle);
+  paint(rectPts(x - w / 2, y - h / 2, w, h, 1.5), { wash: KH.ivoire, ink: KH.encre, sw });
+  const m = w * .12, x0 = x - w / 2 + m, x1 = x + w / 2 - m, top = y - h / 2 + h * .1, n = 11;
+  for (let i = 0; i < n; i++) {
+    const hs = hash(i * 7.3 + cle.length), hs2 = hash(i * 3.1 + 9);
+    // désordre : lignes de longueurs et d'inclinaisons variées, serrées
+    const dy = top + i * (h * .78) / n;
+    const d0 = [x0 + hs * w * .08, dy + (hs2 - .5) * h * .03], d1 = [x1 - hs2 * w * .25, dy + (hs - .5) * h * .04];
+    // ordre : un titre épais, puis deux paragraphes alignés, séparés par un blanc
+    const bloc = i === 0 ? 0 : i < 6 ? 1 : 2, ny = top + (i === 0 ? 0 : (i + (bloc === 2 ? 1 : 0)) * (h * .7) / (n + 1)) + (i ? h * .04 : 0);
+    const fin = i === 0 ? x0 + (x1 - x0) * .55 : (i === 5 || i === 10) ? x0 + (x1 - x0) * .6 : x1;
+    const r0 = [x0, ny], r1 = [fin, ny];
+    const a = [lerp(d0[0], r0[0], k), lerp(d0[1], r0[1], k)], b = [lerp(d1[0], r1[0], k), lerp(d1[1], r1[1], k)];
+    inkLine([a, [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2 + (1 - k) * (hs - .5) * 3], b], i === 0 ? sw * (1 + 1.6 * k) : sw * .7,
+      i === 0 && k > .5 ? KH.bleuNuit : ENCRE_PALE(), 'inkfine', .5);
+    // repères de paragraphe (or) dans la marge, quand la page est rangée
+    if (k > .6 && (i === 1 || i === 6)) paint(ellPts(x0 - m * .5, ny, sw * 2.2, sw * 2.2, 8), { wash: KH.or, ink: null });
+  }
+}
+
+function rapport(x, y, w, h, o = {}) {
+  const ouv = clamp(o.ouvert ?? 0), cle = o.cle ?? 'rapport', sw = Math.max(.7, w / 200);
+  boilSeed(cle + ':pile');
+  for (let i = 4; i >= 1; i--) paint(rectPts(x - w / 2 + i * 3, y - h / 2 + i * 4, w, h, 1), { wash: mixCol(KH.ivoire, KH.encre, .05 * i), ink: KH.encre, sw: sw * .6 });
+  page(x, y, w, h, { rangee: 0, cle: cle + ':page' });
+  // couverture : se replie vers la gauche (vue de dessus, 2D)
+  if (ouv < 1) {
+    boilSeed(cle + ':couv');
+    const cw = w * (1 - ouv), cx = x - w / 2 + cw / 2;
+    paint(rectPts(cx - cw / 2, y - h / 2, cw, h, 1), { wash: KH.bleuNuit, ink: KH.encre, sw });
+    if (cw > w * .3) {
+      paint(rectPts(cx - cw / 2 + cw * .1, y - h / 2 + h * .08, cw * .8, h * .84), { ink: KH.or, sw: sw * .8 });
+      inkLine([[cx - cw * .25, y - h * .18], [cx + cw * .25, y - h * .18]], sw * 1.2, KH.or, 'ink', .5);
+    }
+  }
+}
+
+function rouleaux(x, y, w, o = {}) {
+  const t = o.t ?? T, cle = o.cle ?? 'rouleaux', r = w * .13, sw = Math.max(.7, w / 220);
+  boilSeed(cle);
+  paint(rrPts(x - w / 2 - r * .6, y - r * 2.6, w + r * 1.2, r * 5.2, r * .5), { wash: mixCol(KH.bleuNuit, KH.ivoire, .15), ink: KH.encre, sw });
+  [-1, 1].forEach(c => {
+    const cy = y + c * r * 1.05;
+    paint(rrPts(x - w / 2, cy - r, w, 2 * r, r), { wash: KH.bleuNuit, ink: KH.encre, sw });
+    for (let i = 0; i < 5; i++) {                                            // rayures qui défilent : les rouleaux tournent
+      const ph = frac(i / 5 + t * .9 * c), sx = x - w / 2 + r + ph * (w - 2 * r);
+      inkLine([[sx, cy - r * .75], [sx + r * .2, cy], [sx, cy + r * .75]], sw * .8, KH.or, 'inkfine', .5);
+    }
+  });
+}
+
+function parchemin(x, y, w, o = {}) {
+  const k = clamp(o.deroule ?? 0), cle = o.cle ?? 'parchemin', h = w * .9 * k + w * .12, sw = Math.max(.7, w / 160);
+  boilSeed(cle);
+  if (k > .05) {
+    paint(rectPts(x - w / 2, y - h / 2, w, h, 1), { wash: KH.ivoire, ink: KH.encre, sw: sw * .8 });
+    for (let i = 0; i < 5; i++) {
+      const ly = y - h / 2 + h * (.2 + i * .15); if (ly > y + h / 2 - h * .1) break;
+      inkLine([[x - w * .32, ly], [x + w * (i % 2 ? .2 : .32), ly]], sw * .6, i === 0 ? KH.or : ENCRE_PALE(), 'inkfine', .5);
+    }
+  }
+  [-1, 1].forEach(c => paint(rrPts(x - w * .58, y + c * h / 2 - w * .07, w * 1.16, w * .14, w * .07), { wash: mixCol(KH.ivoire, KH.or, .35), ink: KH.encre, sw: sw * .8 }));
+  if (k < .3) paint(rectPts(x - w * .05, y - h / 2 - w * .1, w * .1, h + w * .2), { wash: KH.or, ink: null });   // ruban noué
+}
+
+function etoileIA(x, y, r, o = {}) {
+  const t = o.t ?? T, e = clamp(o.eclat ?? 0), cle = o.cle ?? 'ia', inner = Math.cos(Math.PI / 4) / Math.cos(Math.PI / 8), rot = -Math.PI / 2 + t * .15;
+  glow(x, y, r * (2.2 + 1.3 * e), KH.or, .18 + .5 * e);
+  boilSeed(cle);
+  paint(starPts(x, y, r, inner, 8, rot), { wash: KH.bleuNuit, ink: KH.or, sw: 1.6 });
+  paint(starPts(x, y, r * .62, inner, 8, rot + Math.PI / 8), { ink: KH.or, sw: 1.1 });
+  paint(starPts(x, y, r * .3, inner, 8, rot), { wash: mixCol(KH.or, KH.ivoire, .3 * e), ink: KH.or, sw: .9 });
+}
+
+function fiche(x, y, w, h, o = {}) {
+  const cle = o.cle ?? 'fiche', sw = Math.max(.7, w / 180);
+  boilSeed(cle);
+  paint(rrPts(x - w / 2, y - h / 2, w, h, w * .05, 1), { wash: KH.bleuNuit, ink: KH.encre, sw });
+  paint(rrPts(x - w / 2 + w * .04, y - h / 2 + w * .04, w * .92, h - w * .08, w * .03), { ink: KH.or, sw: sw * .6 });
+  inkLine([[x - w * .36, y - h * .38], [x + w * .1, y - h * .38]], sw * 1.4, KH.or, 'ink', .5);   // en-tête
+  for (let i = 0; i < 4; i++) {                                                                   // les 4 bandes
+    const by = y - h * .24 + i * h * .17;
+    paint(rrPts(x - w * .38, by - h * .055, w * .76, h * .11, h * .03), { wash: mixCol(KH.ivoire, KH.bleuNuit, .08 + .04 * i), ink: null });
+    paint(ellPts(x - w * .3, by, h * .022, h * .022, 8), { wash: KH.or, ink: null });
+    inkLine([[x - w * .22, by], [x + w * (.28 - .08 * (i % 2)), by]], sw * .5, ENCRE_PALE(), 'inkfine', .4);
+  }
+}
+// position d'une bande de fiche (pour y accrocher un fil)
+const ficheBande = (x, y, w, h, i) => [x + w * .38, y - h * .24 + i * h * .17];
+
+function sceau(x, y, r, o = {}) {
+  const cle = o.cle ?? 'sceau', inner = Math.cos(Math.PI / 4) / Math.cos(Math.PI / 8);
+  boilSeed(cle);
+  paint(ellPts(x, y, r, r, 30, .5), { wash: KH.or, ink: mixCol(KH.or, KH.encre, .4), sw: 1.4 });
+  paint(ellPts(x, y, r * .8, r * .8, 26), { ink: mixCol(KH.or, KH.encre, .35), sw: 1 });
+  paint(starPts(x, y, r * .55, inner, 8, -Math.PI / 2), { ink: mixCol(KH.or, KH.encre, .45), sw: 1 });
+  paint(ellPts(x, y, r * .13, r * .13, 12), { wash: KH.rouge, ink: null });
+}
+
+function loupe(x, y, r, o = {}) {
+  const cle = o.cle ?? 'loupe';
+  boilSeed(cle);
+  paint(ribbonLine([[x + r * .7, y + r * .7], [x + r * 1.7, y + r * 1.7]], r * .22), { wash: KH.encre, ink: null });
+  paint(ellPts(x, y, r, r, 30), { wash: KH.ivoire, washOp: 60, ink: KH.encre, sw: 2 });
+  inkLine([[x - r * .5, y - r * .35], [x - r * .2, y - r * .62]], 1.2, KH.ivoire, 'inkfine', .5);
+}
+// manche de loupe : un rectangle épais le long d'un segment
+function ribbonLine([[ax, ay], [bx, by]], e) {
+  const dx = bx - ax, dy = by - ay, d = Math.hypot(dx, dy) || 1, nx = -dy / d * e / 2, ny = dx / d * e / 2;
+  return [[ax + nx, ay + ny], [bx + nx, by + ny], [bx - nx, by - ny], [ax - nx, ay - ny]];
+}

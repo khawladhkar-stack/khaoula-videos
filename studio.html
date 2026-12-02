@@ -28,6 +28,7 @@
 <script src="src/clawd.js"></script>
 <script src="src/assets-narratrice.js"></script>
 <script src="src/personnage.js"></script>
+<script src="src/objets.js"></script>
 <script src="src/timeline.js"></script>
 <!-- reference sheets (standalone loops) -->
 <script src="src/sheets.js"></script>
@@ -36,6 +37,12 @@
 <script src="src/scenes/essai-narratrice-image.js"></script>
 <!-- your video: add a script per scene file, in order -->
 <script src="src/scenes/v1-01-ouverture.js"></script>
+<script src="src/scenes/v1-02-projet-phare.js"></script>
+<script>
+  // Clip en cours (la vidéo principale du studio) : sa durée doit correspondre à PROJECT.duration dans src/config.js.
+  // Chaque clip reste rendable à tout moment avec --loop=<nom du clip>.
+  shots([[0, (t) => LOOPS['v1-02-projet-phare'](t)]]);
+</script>
 <script>
   // Open studio.html?loop=emotions (or views) to scrub a standalone loop instead of the video.
   const q = new URLSearchParams(location.search).get('loop'); if (q && LOOPS[q]) window.LOOP = LOOPS[q];

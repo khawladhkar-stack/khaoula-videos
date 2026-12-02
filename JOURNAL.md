@@ -119,3 +119,22 @@ Modèle :
   - Le coup de pinceau final couvrait trop tôt, en brun → plus lent et plus clair.
 - **Écart avec le storyboard** : la narratrice est dans une arche à droite au lieu d'un cadre sur toute l'image.
 - **Validation** : clip validé par Khaoula le 1er décembre 2026.
+
+## 2026-12-01 · Claude Code · Storyboard du clip v1-02 (projet phare)
+- **Demande** : écrire le storyboard du clip sur le projet phare (fiches de constat d'audit).
+- **Contexte fourni** : `CLAUDE.md`, ma présentation « Fiches de constats d'audit assistées par LLM », le clip v1-01 validé.
+- **Résultat** : `storyboards/v1-02-projet-phare.md`, 18 s en 4 plans : le rapport arrive, les pages se rangent (script pymupdf4llm), l'IA guidée par le fichier de contexte produit les fiches, l'auditrice vérifie (fil or vers le paragraphe source) et scelle. Sans texte ni logo : l'IA est une étoile de zellige.
+- **Choix** : chiffre affiché « 3 constats sur 3 retrouvés » (essai Rawdon), aucun gain de temps affirmé, car ma présentation le dit « supposé ».
+- **En attente** : validation, et 3 questions (voix, clip v1-03 pour la comparaison sans/avec contexte, présence de la narratrice).
+
+## 2026-12-01 · Claude Code · Clip v1-02-projet-phare (18 s)
+- **Demande** : construire le clip du projet phare après validation du storyboard (voix validée, narratrice en petit dans un coin, comparaison sans/avec contexte reportée au clip v1-03).
+- **Contexte fourni** : `storyboards/v1-02-projet-phare.md` validé, ma présentation sur les fiches de constat.
+- **Résultat** :
+  - `src/objets.js` (nouveau, réutilisable) : `page()` qui passe du désordre aux blocs rangés, `rapport()`, `rouleaux()`, `parchemin()`, `etoileIA()`, `fiche()`, `sceau()`, `loupe()`.
+  - `src/scenes/v1-02-projet-phare.js` : rapport qui arrive et s'ouvre, pages qui traversent la presse et ressortent rangées, contexte qui se pose sur l'étoile, trois fiches, fil or vers le paragraphe source, loupe, sceau, iris en arche vers le bleu nuit. Narratrice en bas à droite.
+  - Organisation : chaque clip est maintenant une boucle nommée, rendable à tout moment (`node render.mjs --loop=v1-01-ouverture --clip ...`) ; `studio.html` choisit le clip en cours ; `src/config.js` à 18 s.
+  - Vidéo : `out/v1-02-projet-phare.mp4` (432 images, environ 0,44 s par image).
+- **Problèmes et corrections** : les arcs partaient vers le bas (signe inversé dans `arcPt`) → corrigé ; la presse était plus petite que les pages → presse agrandie, la page passe dessous à plat et ressort rangée (vérifié image par image).
+- **Limite** : quand la caméra recule (plan D), les objets sont petits ; le fil or reste lisible.
+- **Validation** : clip validé par Khaoula le 1er décembre 2026.
