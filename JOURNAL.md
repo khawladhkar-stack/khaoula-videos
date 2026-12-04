@@ -314,3 +314,5 @@ Modèle :
 - **Scène v3-03-cote construite** : `src/scenes/v3-03-cote.js` (18 s) ; nouveaux dans `src/objets.js` : `fort()`, `villageBlanc()`, `palmier()`, `flamant()` (rose = nuance rouge et ivoire). Problèmes à la première planche : lieux trop petits et trop rapides, flamants minuscules, lac brun, palmiers lourds → travelling ralenti, lieux agrandis, flamants deux fois plus grands, lac bleu doré, troncs et palmes affinés. Vidéo : `out/v3-03-cote.mp4`.
 - **Correction demandée (clip 3)** : les flamants semblaient voler à reculons (pattes fines tendues = bec, cou épais = queue) → tête visible, bec noir recourbé vers l'avant, cou plus fin, pattes courtes. Lac en aplat uni (il disparaissait sur certaines images).
 - **Clip v3-03 validé**.
+- **Scène v3-04-sud construite** : `src/scenes/v3-04-sud.js` (14 s). Ciel et dunes en aplats unis (plus de disparitions), crêtes au pinceau. Problèmes à la première planche : dunes trop régulières (on aurait dit des vagues), étoile finale cachée derrière les palmiers → crêtes pointues et dissymétriques, étoile dessinée devant tout. Vidéo : `out/v3-04-sud.mp4`.
+- **Clip v3-04 validé**.
