@@ -310,3 +310,7 @@ Modèle :
 - **Clip v3-01 validé** (vidéo avec voix provisoire).
 - **Scène v3-02-nord construite** : `src/scenes/v3-02-nord.js` (11 s) ; nouveaux dans `src/objets.js` : `OLIVE`, `crete()`, `chenLiege()`, `oiseau()`. Problème à la première planche : la mer apparaissait comme un rectangle plaqué, puis restait cachée derrière les collines → mer dessinée par-dessus avec un rivage courbe et un liseré de sable. Troncs affinés. Vidéo : `out/v3-02-nord.mp4`.
 - **Clip v3-02 validé**.
+- **Changement demandé** : le dernier mot de la vidéo 3 devient « Beslema ! » (au revoir) au lieu de « Saha ! » (script, storyboard v3-08, titre et prononciation).
+- **Scène v3-03-cote construite** : `src/scenes/v3-03-cote.js` (18 s) ; nouveaux dans `src/objets.js` : `fort()`, `villageBlanc()`, `palmier()`, `flamant()` (rose = nuance rouge et ivoire). Problèmes à la première planche : lieux trop petits et trop rapides, flamants minuscules, lac brun, palmiers lourds → travelling ralenti, lieux agrandis, flamants deux fois plus grands, lac bleu doré, troncs et palmes affinés. Vidéo : `out/v3-03-cote.mp4`.
+- **Correction demandée (clip 3)** : les flamants semblaient voler à reculons (pattes fines tendues = bec, cou épais = queue) → tête visible, bec noir recourbé vers l'avant, cou plus fin, pattes courtes. Lac en aplat uni (il disparaissait sur certaines images).
+- **Clip v3-03 validé**.

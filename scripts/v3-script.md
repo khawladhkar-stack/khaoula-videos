@@ -22,7 +22,7 @@
 | 5 | `v3-05-histoire` | 20 s | 33 | Trois arches qui s'allument : port de Carthage, amphithéâtre d'El Jem, minaret de Kairouan |
 | 6 | `v3-06-table` | 20 s | 41 | Grand plat de couscous partagé, guirlandes de **piments rouges** qui sèchent, pot de harissa |
 | 7 | `v3-07-accueil` | 12 s | 24 | Brik, verres de thé aux pignons, une main qui ressert l'invité, jasmin |
-| 8 | `v3-08-conclusion` | 12 s | 19 | Retour rapide : montagne, mer, dune, arche ; logo KHAOULA, « Saha ! » |
+| 8 | `v3-08-conclusion` | 12 s | 19 | Retour rapide : montagne, mer, dune, arche ; logo KHAOULA, « Beslema ! » |
 | | **Total** | **2 min 00** | **211** | |
 
 ## Le texte de la voix
@@ -49,7 +49,7 @@
 > Une brik croustillante, un thé aux pignons… Partout, l'invité passe avant tout : on le sert en premier, et on insiste pour le resservir.
 
 ### 8 · Conclusion
-> Montagnes, plages, désert et trois mille ans d'histoire : voilà ma Tunisie. Merci de votre attention… et Saha !
+> Montagnes, plages, désert et trois mille ans d'histoire : voilà ma Tunisie. Merci de votre attention… et Beslema !
 
 ## Titres au montage (à préciser avec les storyboards)
 
@@ -61,7 +61,7 @@
 | 4 | Le sud · Sahara | tiers gauche |
 | 5 | Carthage · El Jem · Kairouan | sous chaque arche |
 | 6 | Couscous · UNESCO 2020 / Harissa · UNESCO 2022 | tiers droit, puis tiers gauche |
-| 8 | logo KHAOULA, puis « Saha ! » | centre |
+| 8 | logo KHAOULA, puis « Beslema ! » | centre |
 
 ## Prononciations à surveiller (voix Clipchamp)
 
@@ -72,7 +72,7 @@
 | Djerba | *djèr-ba* | (devrait passer) |
 | Douz | *douz* | « Douze » |
 | El Jem | *èl-djèm* | « El Djem » |
-| Saha | *sa-ha* | « Sahha » |
+| Beslema | *bès-lé-ma* | « Besléma » |
 
 ## Ta vidéo de présentation de la Tunisie
 

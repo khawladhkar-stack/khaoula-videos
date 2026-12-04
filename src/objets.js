@@ -297,3 +297,79 @@ function oiseau(x, y, s, phase, o = {}) {
   inkLine([[x - s, y - s * .45 * f], [x - s * .45, y - s * .1 * f - s * .05], [x, y + s * .08]], o.trait ?? 2.2, col, 'ink', .6);
   inkLine([[x, y + s * .08], [x + s * .45, y - s * .1 * f - s * .05], [x + s, y - s * .45 * f]], o.trait ?? 2.2, col, 'ink', .6);
 }
+
+// fort(x, base, s) : petite forteresse sur un rocher au bord de la mer (Tabarka). s = largeur du fort
+function fort(x, base, s, o = {}) {
+  const cle = o.cle ?? 'fort', roc = mixCol(KH.bleuNuit, KH.encre, .3), mur = mixCol(KH.or, KH.ivoire, .55);
+  boilSeed(cle + ':roc');
+  paint([[x - s * .9, base], [x - s * .6, base - s * .35], [x - s * .2, base - s * .5], [x + s * .35, base - s * .45], [x + s * .8, base - s * .2], [x + s, base]],
+    { wash: roc, ink: KH.encre, sw: 1 });
+  const top = base - s * .5, h = s * .42, P = [[x - s * .45, top + 4], [x - s * .45, top - h]];
+  for (let i = 0; i < 7; i++) {                                   // créneaux
+    const cx = x - s * .45 + i * s * .9 / 7, w = s * .9 / 7;
+    P.push([cx, top - h - (i % 2 ? 0 : s * .06)], [cx + w, top - h - (i % 2 ? 0 : s * .06)]);
+  }
+  P.push([x + s * .45, top - h], [x + s * .45, top + 4]);
+  boilSeed(cle + ':mur');
+  paint(P, { wash: mur, ink: KH.encre, sw: 1 });
+  boilSeed(cle + ':tour');
+  paint(rectPts(x + s * .12, top - h - s * .32, s * .22, s * .34), { wash: mur, ink: KH.encre, sw: 1 });
+}
+
+// villageBlanc(x, base, w) : maisons cubiques blanches à flanc de colline (Sidi Bou Saïd)
+function villageBlanc(x, base, w, o = {}) {
+  const cle = o.cle ?? 'village';
+  boilSeed(cle + ':colline');
+  paint([[x - w * .6, base + 40], [x - w * .3, base - w * .18], [x + w * .2, base - w * .26], [x + w * .65, base + 40]],
+    { wash: mixCol(KH.or, KH.ivoire, .4), ink: null });
+  for (let i = 0; i < 9; i++) {
+    const u = hash(i * 3.1), mw = w * (.1 + hash(i * 5.3) * .06), mh = mw * (.7 + hash(i * 2.2) * .5);
+    const mx = x - w * .45 + i * w * .1, my = base - Math.sin((i + .5) / 9 * Math.PI) * w * .2 + u * 20;
+    boilSeed(cle + i);
+    paint(rectPts(mx, my - mh, mw, mh), { wash: KH.ivoire, ink: mixCol(KH.encre, KH.ivoire, .4), sw: .8 });
+    if (hash(i * 7.7) > .45) paint(rectPts(mx + mw * .35, my - mh * .55, mw * .28, mh * .35), { wash: mixCol(KH.bleuNuit, KH.ivoire, .22), ink: null });
+  }
+}
+
+// palmier(x, base, h, k, o) : palmier au pinceau ; k = 0..1 pousse ; o.vent fait bouger les palmes
+function palmier(x, base, h, k = 1, o = {}) {
+  if (k <= 0) return;
+  const cle = o.cle ?? 'palmier', col = o.couleur ?? KH.bleuNuit, kt = clamp(k / .55), kp = clamp((k - .5) / .5);
+  const courbe = o.courbe ?? .12, T = [];
+  for (let i = 0; i <= 8; i++) { const u = i / 8; T.push([x + Math.sin(u * 1.6) * h * courbe, base - u * h]); }
+  boilSeed(cle + ':tronc');
+  inkLine(T.slice(0, Math.max(2, Math.ceil(T.length * kt))), h * .022, o.tronc ?? mixCol(KH.or, KH.encre, .35), 'ink', .5);
+  if (kp <= 0) return;
+  const [tx, ty] = T[8], vent = o.vent ?? 0;
+  for (let i = 0; i < 9; i++) {
+    const a = -Math.PI / 2 + (i - 4) * .42 + vent * .05, L = h * .42 * easeOut(kp);
+    const P = []; for (let j = 0; j <= 6; j++) { const u = j / 6; P.push([tx + Math.cos(a) * L * u, ty + Math.sin(a) * L * u + u * u * L * .45]); }
+    boilSeed(cle + ':p' + i);
+    inkLine(P, h * .016, col, 'ink', .6);
+  }
+}
+
+// flamant(x, y, s, vol, battement, o) : flamant rose (rose = nuance rouge et ivoire de la palette)
+//   vol = 0 (debout dans l'eau) → 1 (en vol, cou tendu) ; battement : phase des ailes
+const ROSE = () => mixCol(KH.rouge, KH.ivoire, .6);
+function flamant(x, y, s, vol = 0, battement = 0, o = {}) {
+  const rose = ROSE(), cle = o.cle ?? 'flamant', v = clamp(vol);
+  boilSeed(cle + ':corps');
+  paint(ellPts(x, y, s * .5, s * .26, 14, .2, -.15 * v), { wash: rose, ink: mixCol(rose, KH.encre, .5), sw: .6 });
+  // cou : en S quand il est debout, tendu vers l'avant en vol
+  const cou = [[x + s * .35, y - s * .1], [lerp(x + s * .55, x + s * .9, v), lerp(y - s * .6, y - s * .25, v)],
+    [lerp(x + s * .3, x + s * 1.3, v), lerp(y - s * 1.0, y - s * .35, v)], [lerp(x + s * .5, x + s * 1.55, v), lerp(y - s * 1.15, y - s * .38, v)]];
+  inkLine(cou, s * .06, rose, 'ink', .6);
+  // tête bien visible et bec noir recourbé vers le bas, tourné vers l'avant (le sens du vol se lit tout de suite)
+  const [hx, hy] = cou[3];
+  paint(ellPts(hx, hy, s * .11, s * .09, 10), { wash: rose, ink: null });
+  inkLine([[hx + s * .08, hy - s * .02], [hx + s * .24, hy + s * .03], [hx + s * .27, hy + s * .12]], s * .06, KH.encre, 'ink', .4);
+  // pattes : verticales debout ; en vol, courtes et fines, traînant derrière
+  const pied = [lerp(x, x - s * .9, v), lerp(y + s * 1.1, y + s * .12, v)];
+  inkLine([[x - s * .05, y + s * .15], pied], s * lerp(.035, .02, v), mixCol(rose, KH.encre, .3), 'inkfine', 0);
+  if (v > .3) {                                               // ailes, bord noir comme les vrais flamants
+    const f = Math.sin(battement);
+    inkLine([[x - s * .2, y - s * .05], [x - s * .1, y - s * .7 * f - s * .1], [x + s * .2, y - s * 1.0 * f]], s * .07, rose, 'ink', .6);
+    inkLine([[x + s * .05, y - s * .85 * f - s * .05], [x + s * .2, y - s * 1.0 * f]], s * .08, KH.encre, 'ink', .4);
+  }
+}

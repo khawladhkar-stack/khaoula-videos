@@ -39,13 +39,13 @@
   - 1,0 – 4,5 s : « Montagnes, plages, désert et trois mille ans d'histoire » : une arche par mot (0,8 s chacune).
   - 4,5 – 6,0 s : « voilà ma Tunisie » : elle sourit ; les quatre arches brillent ensemble.
 
-### B · 6,0 – 9,0 s · Merci… et Saha ! · [sans coupe]
+### B · 6,0 – 9,0 s · Merci… et Beslema ! · [sans coupe]
 
-- **Ce qu'on voit** : les quatre petites arches s'effacent doucement. La narratrice dit merci, puis « Saha ! » avec un grand sourire.
-- **L'événement** : elle remercie et trinque au spectateur.
+- **Ce qu'on voit** : les quatre petites arches s'effacent doucement. La narratrice dit merci, puis « Beslema ! » avec un grand sourire.
+- **L'événement** : elle remercie et dit au revoir au spectateur.
 - **Lectures** :
   - 6,0 – 7,5 s : « Merci de votre attention… » (pause naturelle de la voix).
-  - 7,5 – 9,0 s : « et Saha ! ». **Zone réservée au titre : le tiers gauche**, de 7,5 à 9,5 s (« Saha ! » en Playfair Display).
+  - 7,5 – 9,0 s : « et Beslema ! ». **Zone réservée au titre : le tiers gauche**, de 7,5 à 9,5 s (« Beslema ! » en Playfair Display).
 
 ### C · 9,0 – 12,0 s · L'arche se referme · [sortie : iris en arche inversé, puis zellige]
 
@@ -57,11 +57,11 @@
 
 ## Voix (validée, 19 mots)
 
-« Montagnes, plages, désert et trois mille ans d'histoire : voilà ma Tunisie. Merci de votre attention… et Saha ! »
+« Montagnes, plages, désert et trois mille ans d'histoire : voilà ma Tunisie. Merci de votre attention… et Beslema ! »
 
 ## Vérification des règles
 
-- [x] Un événement dans chaque plan (le voyage en quatre fenêtres, le « Saha ! », la porte qui se referme).
+- [x] Un événement dans chaque plan (le voyage en quatre fenêtres, le « Beslema ! », la porte qui se referme).
 - [x] Pas de texte dans l'animation ; titres au montage (tiers gauche en B, centre en C).
 - [x] Transitions : jasmin qui s'écarte, effacement doux, iris en arche inversé.
 - [x] Aucun effet de moins de 0,3 s.
