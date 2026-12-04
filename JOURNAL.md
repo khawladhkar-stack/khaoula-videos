@@ -316,3 +316,5 @@ Modèle :
 - **Clip v3-03 validé**.
 - **Scène v3-04-sud construite** : `src/scenes/v3-04-sud.js` (14 s). Ciel et dunes en aplats unis (plus de disparitions), crêtes au pinceau. Problèmes à la première planche : dunes trop régulières (on aurait dit des vagues), étoile finale cachée derrière les palmiers → crêtes pointues et dissymétriques, étoile dessinée devant tout. Vidéo : `out/v3-04-sud.mp4`.
 - **Clip v3-04 validé**.
+- **Scène v3-05-histoire construite** : `src/scenes/v3-05-histoire.js` (20 s) ; nouveaux dans `src/objets.js` : `portCarthage()`, `amphitheatre()`, `minaret()`. Problèmes à la première planche : fil d'or invisible (ligne de deux points seulement), cour du minaret plus large que l'arche, arches encore visibles sous le cercle final (les traits au pinceau passent par-dessus un voile) → fil en 25 points, cour resserrée, traits qui pâlissent jusqu'à l'ivoire. Vidéo : `out/v3-05-histoire.mp4`.
+- **Clip v3-05 validé**.

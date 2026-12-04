@@ -373,3 +373,75 @@ function flamant(x, y, s, vol = 0, battement = 0, o = {}) {
     inkLine([[x + s * .05, y - s * .85 * f - s * .05], [x + s * .2, y - s * 1.0 * f]], s * .08, KH.encre, 'ink', .4);
   }
 }
+
+// ---------- Monuments (vidéo 3, clip de l'histoire) : traits seulement, k = 0..1 se dessinent ----------
+// portCarthage(cx, cy, r, k, t) : le port rond de Carthage vu du ciel, son île centrale et un navire qui entre
+function portCarthage(cx, cy, r, k, t, o = {}) {
+  if (k <= 0) return;
+  const col = o.couleur ?? KH.bleuNuit, cle = o.cle ?? 'carthage';
+  const eau = KH.nuance('bleuNuit', 'ivoire', .55);
+  push(); noStroke(); fill(eau); circle(cx, cy, 2 * r * easeOut(clamp(k * 2))); pop();
+  boilSeed(cle + ':bord');
+  const N = 40, P = []; for (let i = 0; i <= N * clamp(k * 1.5); i++) { const a = i / N * TAU - Math.PI / 2; P.push([cx + Math.cos(a) * r, cy + Math.sin(a) * r]); }
+  if (P.length > 1) inkLine(P, 2, col, 'ink', .5);
+  if (k > .5) {                                                   // l'île et ses loges de navires
+    const ki = clamp((k - .5) * 3);
+    push(); noStroke(); fill(mixCol(KH.or, KH.ivoire, .4)); circle(cx, cy, r * .55 * ki); pop();
+    boilSeed(cle + ':ile');
+    for (let i = 0; i < 16; i++) { const a = i / 16 * TAU; inkLine([[cx + Math.cos(a) * r * .28 * ki, cy + Math.sin(a) * r * .28 * ki], [cx + Math.cos(a) * r * .4 * ki, cy + Math.sin(a) * r * .4 * ki]], 1, col, 'inkfine', 0); }
+    // le chenal d'entrée, en bas
+    inkLine([[cx - r * .12, cy + r], [cx - r * .12, cy + r * 1.35]], 1.6, col, 'ink', 0);
+    inkLine([[cx + r * .12, cy + r], [cx + r * .12, cy + r * 1.35]], 1.6, col, 'ink', 0);
+  }
+  if (k > .7) {                                                   // le navire entre par le chenal
+    const q = clamp((k - .7) / .3), by = lerp(cy + r * 1.3, cy + r * .6, easeOut(q));
+    boilSeed(cle + ':navire');
+    paint([[cx - 16, by], [cx + 16, by], [cx + 10, by + 10], [cx - 10, by + 10]], { wash: KH.or, ink: col, sw: 1 });
+    paint([[cx, by - 2], [cx, by - 34], [cx + 18, by - 6]], { wash: KH.ivoire, ink: col, sw: 1 });
+  }
+}
+
+// amphitheatre(cx, base, w, k) : l'amphithéâtre d'El Jem, trois étages d'arcades (vue de face, légèrement d'en haut)
+function amphitheatre(cx, base, w, k, o = {}) {
+  if (k <= 0) return;
+  const col = o.couleur ?? KH.bleuNuit, cle = o.cle ?? 'eljem', h = w * .55, etage = h / 3;
+  boilSeed(cle + ':contour');
+  const haut = []; for (let i = 0; i <= 30; i++) { const u = i / 30, a = Math.PI + u * Math.PI; haut.push([cx + Math.cos(a) * w / 2, base - h - Math.sin(a) * w * .12]); }
+  inkLine([[cx - w / 2, base], [cx - w / 2, base - h]], 2, col, 'ink', 0);
+  inkLine([[cx + w / 2, base], [cx + w / 2, base - h]], 2, col, 'ink', 0);
+  inkLine(haut, 2, col, 'ink', .5);
+  for (let e = 0; e < 3; e++) {                                   // un étage après l'autre, de bas en haut
+    const ke = clamp(k * 3 - e); if (ke <= 0) break;
+    const y0 = base - e * etage, n = 9, aw = w / n;
+    boilSeed(cle + ':e' + e);
+    inkLine([[cx - w / 2, y0 - etage], [cx + w / 2, y0 - etage]], 1.4, col, 'ink', 0);
+    for (let i = 0; i < Math.ceil(n * ke); i++) {
+      const ax = cx - w / 2 + aw * (i + .5);
+      inkLine(archeChemin(ax, y0, aw * .62, etage * .78, 10), 1.1, col, 'inkfine', .5);
+    }
+  }
+}
+
+// minaret(cx, base, h, k) : le minaret carré de la Grande Mosquée de Kairouan (trois niveaux) et sa cour à arcades
+function minaret(cx, base, h, k, o = {}) {
+  if (k <= 0) return;
+  const col = o.couleur ?? KH.bleuNuit, cle = o.cle ?? 'kairouan';
+  const niveaux = [[h * .26, h * .52], [h * .2, h * .24], [h * .14, h * .14]];   // largeur, hauteur de chaque niveau
+  let y = base;
+  niveaux.forEach(([w, nh], i) => {
+    const kn = clamp(k * 3.2 - i); if (kn <= 0) return;
+    boilSeed(cle + i);
+    paint(rectPts(cx - w / 2, y - nh * easeOut(kn), w, nh * easeOut(kn)), { wash: mixCol(KH.or, KH.ivoire, .45), ink: col, sw: 1.4 });
+    if (kn >= 1) inkLine(archeChemin(cx, y - nh * .25, w * .3, nh * .45, 10), 1, col, 'inkfine', .5);   // fenêtre en arc
+    y -= nh;
+  });
+  if (k > .9) { boilSeed(cle + ':dome'); paint(ellPts(cx, y, h * .06, h * .06, 12, .2), { wash: KH.or, ink: col, sw: 1 }); }
+  // la cour : une rangée d'arcades basses de part et d'autre
+  const kc = clamp(k * 2);
+  boilSeed(cle + ':cour');
+  for (let s = -1; s <= 1; s += 2) for (let i = 0; i < Math.ceil(4 * kc); i++) {
+    const ax = cx + s * (h * .17 + i * h * .055);
+    inkLine(archeChemin(ax, base, h * .045, h * .09, 8), 1, col, 'inkfine', .5);
+  }
+  inkLine([[cx - h * .4, base], [cx + h * .4, base]], 1.4, col, 'ink', 0);
+}
