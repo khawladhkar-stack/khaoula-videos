@@ -445,3 +445,101 @@ function minaret(cx, base, h, k, o = {}) {
   }
   inkLine([[cx - h * .4, base], [cx + h * .4, base]], 1.4, col, 'ink', 0);
 }
+
+// ---------- À table (vidéo 3, clip 6) ----------
+const PEAU = () => mixCol(KH.or, KH.ivoire, .45);
+// platCouscous(cx, cy, r, k, t) : grand plat en terre vu du dessus ; k = 0..1 remplissage (grains, puis légumes)
+function platCouscous(cx, cy, r, k, t, o = {}) {
+  const cle = o.cle ?? 'plat', terre = mixCol(KH.or, KH.encre, .2);
+  push(); noStroke(); fill(terre); circle(cx, cy, 2 * r); fill(mixCol(KH.ivoire, KH.or, .2)); circle(cx, cy, 2 * r * .84); pop();
+  boilSeed(cle + ':bord');
+  const B = []; for (let i = 0; i <= 48; i++) { const a = i / 48 * TAU; B.push([cx + Math.cos(a) * r, cy + Math.sin(a) * r]); }
+  inkLine(B, 2.2, KH.encre, 'ink', .5);
+  for (let i = 0; i < 24; i++) {                                   // motif de poterie de Nabeul : petits losanges bleus
+    const a = i / 24 * TAU, rx = cx + Math.cos(a) * r * .92, ry = cy + Math.sin(a) * r * .92, s = r * .035;
+    push(); noStroke(); fill(KH.bleuNuit); quad(rx, ry - s, rx + s, ry, rx, ry + s, rx - s, ry); pop();
+  }
+  if (k <= 0) return;
+  const kg = clamp(k * 1.6), rg = r * .72 * easeOut(kg);
+  push(); noStroke(); fill(mixCol(KH.or, KH.ivoire, .35)); circle(cx, cy, 2 * rg); pop();   // dôme de semoule
+  push(); noStroke(); fill(mixCol(KH.or, KH.ivoire, .1));
+  for (let i = 0; i < 260 * kg; i++) {                             // grains
+    const a = hash(i * 1.7) * TAU, d = Math.sqrt(hash(i * 3.1)) * rg;
+    circle(cx + Math.cos(a) * d, cy + Math.sin(a) * d, 3 + hash(i) * 2);
+  }
+  pop();
+  const kl = clamp((k - .55) / .45);
+  if (kl > 0) {                                                    // légumes : carottes, pois chiches, viande au centre
+    for (let i = 0; i < 6; i++) {
+      const a = i / 6 * TAU + .3, q = clamp(kl * 6 - i); if (q <= 0) continue;
+      const lx = cx + Math.cos(a) * r * .4, ly = cy + Math.sin(a) * r * .4;
+      boilSeed(cle + ':carotte' + i);
+      paint(ellPts(lx, ly, r * .14 * q, r * .045 * q, 12, .2, a + Math.PI / 2), { wash: mixCol(KH.rouge, KH.or, .6), ink: mixCol(KH.encre, KH.or, .3), sw: .8 });
+    }
+    push(); noStroke(); fill(mixCol(KH.ivoire, KH.or, .3));
+    for (let i = 0; i < 14 * kl; i++) { const a = hash(i * 9.1) * TAU, d = r * (.2 + hash(i * 4.4) * .45); circle(cx + Math.cos(a) * d, cy + Math.sin(a) * d, r * .055); }
+    pop();
+    boilSeed(cle + ':viande');
+    paint(ellPts(cx, cy, r * .16 * kl, r * .13 * kl, 14, .3), { wash: mixCol(KH.encre, KH.or, .45), ink: KH.encre, sw: .8 });
+  }
+}
+
+// vapeur(cx, cy, w, h, t, a) : volutes de vapeur qui montent (lignes ivoire)
+function vapeur(cx, cy, w, h, t, a = 1, o = {}) {
+  if (a <= 0) return;
+  for (let i = 0; i < 4; i++) {
+    const P = [], x0 = cx - w / 2 + (i + .5) * w / 4;
+    for (let j = 0; j <= 10; j++) { const u = j / 10; P.push([x0 + Math.sin(u * 5 + t * 2 + i) * w * .06, cy - u * h * a]); }
+    boilSeed((o.cle ?? 'vapeur') + i);
+    inkLine(P, 2, mixCol(KH.or, KH.ivoire, .55), 'inkfine', .6);
+  }
+}
+
+// main(x, y, ang, s, o) : main simple vue du dessus, doigts vers la direction ang
+function main(x, y, ang, s, o = {}) {
+  const peau = o.peau ?? PEAU(), ink = mixCol(peau, KH.encre, .5), cle = o.cle ?? 'main';
+  push(); translate(x, y); rotate(ang);
+  boilSeed(cle + ':bras');
+  paint([[-s * 1.8, -s * .34], [-s * .35, -s * .4], [-s * .35, s * .4], [-s * 1.8, s * .34]], { wash: o.manche ?? mixCol(KH.bleuNuit, KH.ivoire, .25), ink: null });
+  boilSeed(cle + ':paume');
+  paint(ellPts(0, 0, s * .6, s * .52, 16, .2), { wash: peau, ink, sw: .8 });
+  for (let i = 0; i < 4; i++) {                                   // doigts : petites ellipses allongées
+    const fy = -s * .33 + i * s * .22, L = s * (.42 - Math.abs(i - 1.5) * .06);
+    paint(ellPts(s * .5 + L * .5, fy, L * .55, s * .1, 10, .1), { wash: peau, ink, sw: .7 });
+  }
+  paint(ellPts(s * .25, -s * .55, s * .26, s * .1, 10, .1, -.7), { wash: peau, ink, sw: .7 });   // pouce
+  pop();
+}
+
+// piment(x, y, l, ang, o) : un piment rouge effilé avec sa queue
+function piment(x, y, l, ang, o = {}) {
+  push(); translate(x, y); rotate(ang);
+  const P = [[0, 0], [l * .2, -l * .14], [l * .65, -l * .09], [l, 0], [l * .65, l * .1], [l * .2, l * .15]];
+  boilSeed(o.cle ?? 'piment');
+  paint(P, { wash: o.couleur ?? KH.rouge, ink: mixCol(KH.rouge, KH.encre, .5), sw: .8 });
+  inkLine([[0, 0], [-l * .18, -l * .06]], l * .06, mixCol(KH.or, KH.encre, .4), 'ink', .3);
+  pop();
+}
+// guirlandePiments(x, y0, y1, t, n) : piments pendus à une ficelle, qui se balancent
+function guirlandePiments(x, y0, y1, t, n = 12, o = {}) {
+  const sw = Math.sin(t * 1.4 + (o.phase ?? 0)) * .05;
+  const pos = u => [x + Math.sin(u * Math.PI) * 0 + (u * (y1 - y0)) * sw, lerp(y0, y1, u)];
+  boilSeed((o.cle ?? 'guirlande') + ':fil');
+  const F = []; for (let i = 0; i <= 10; i++) F.push(pos(i / 10));
+  inkLine(F, 1.4, mixCol(KH.or, KH.encre, .4), 'inkfine', .2);
+  for (let i = 0; i < n; i++) {
+    const u = (i + .5) / n, [px, py] = pos(u), cote = i % 2 ? 1 : -1;
+    if (o.ombre) { push(); noStroke(); const c = color(KH.bleuNuit); c.setAlpha(40); fill(c); ellipse(px + 40 + cote * 40, py + 30, 110, 26); pop(); }
+    piment(px, py, 120, Math.PI / 2 + cote * .6 + sw * 3, { cle: (o.cle ?? 'g') + i });
+  }
+}
+// potHarissa(x, y, s, o) : petit pot en terre, harissa rouge à l'intérieur, filet d'huile d'olive or
+function potHarissa(x, y, s, o = {}) {
+  const cle = o.cle ?? 'pot', terre = mixCol(KH.or, KH.encre, .2);
+  boilSeed(cle + ':corps');
+  paint([[x - s, y - s * .6], [x + s, y - s * .6], [x + s * .85, y + s * .5], [x - s * .85, y + s * .5]], { wash: terre, ink: KH.encre, sw: 1 });
+  boilSeed(cle + ':haut');
+  paint(ellPts(x, y - s * .6, s, s * .3, 18), { wash: KH.rouge, ink: KH.encre, sw: 1 });
+  boilSeed(cle + ':huile');
+  paint(ellPts(x + s * .2, y - s * .62, s * .35, s * .09, 12, .3), { wash: KH.or, ink: null });
+}

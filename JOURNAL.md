@@ -318,3 +318,5 @@ Modèle :
 - **Clip v3-04 validé**.
 - **Scène v3-05-histoire construite** : `src/scenes/v3-05-histoire.js` (20 s) ; nouveaux dans `src/objets.js` : `portCarthage()`, `amphitheatre()`, `minaret()`. Problèmes à la première planche : fil d'or invisible (ligne de deux points seulement), cour du minaret plus large que l'arche, arches encore visibles sous le cercle final (les traits au pinceau passent par-dessus un voile) → fil en 25 points, cour resserrée, traits qui pâlissent jusqu'à l'ivoire. Vidéo : `out/v3-05-histoire.mp4`.
 - **Clip v3-05 validé**.
+- **Scène v3-06-table construite** : `src/scenes/v3-06-table.js` (20 s) ; nouveaux dans `src/objets.js` : `platCouscous()` (motif de poterie de Nabeul), `vapeur()`, `main()`, `piment()`, `guirlandePiments()`, `potHarissa()`. Problèmes à la première planche : bras trop longs et paumes minuscules, piments trop petits, vapeur grise, voile final qui coupait le plat → mains redessinées (doigts en ellipses), piments agrandis, vapeur or pâle, fondu sur tout l'écran. Vidéo : `out/v3-06-table.mp4`.
+- **Clip v3-06 validé**.
