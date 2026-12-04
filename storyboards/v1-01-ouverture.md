@@ -53,7 +53,7 @@
 - **Ce qu'on voit** : fond ivoire, un fin cadre d'arche or encadre l'image. La narratrice (`narratriceImage()`) entre doucement à droite : elle monte de 40 px en se dévoilant (fondu de 0,6 s), puis reste en buste, à droite, environ 900 px de haut. Elle respire, cligne des yeux et parle. Trois ou quatre fleurs de jasmin tombent lentement à gauche, sur des arcs.
 - **L'événement** : elle parle au spectateur et lui présente Khaoula.
 - **Caméra** : légère dérive vers la droite (20 px), jamais immobile.
-- **Voix (validée, environ 16 mots)** : « Aslema ! Je vous présente Khaoula : auditrice TI certifiée CISA, qui allie audit et intelligence artificielle. »
+- **Voix (validée, environ 16 mots)** : « Bonjour ! Je vous présente Khaoula : auditrice TI certifiée CISA, qui allie audit et intelligence artificielle. »
 - **Lectures** :
   - 6,0 – 7,0 s : la narratrice apparaît (l'œil va vers elle : elle est la seule chose qui bouge).
   - 7,0 – 7,6 s : elle cligne des yeux et sourit : elle est vivante (petite respiration avant la parole).

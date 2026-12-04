@@ -31,7 +31,7 @@ Les clips sont numérotés dans l'ordre du montage (renumérotés le 4 décembre
 ## Le texte de la voix
 
 ### 1 · Ouverture (de 6,5 à 13,5 s) ✅
-> Aslema ! Je vous présente Khaoula : auditrice TI certifiée CISA, qui allie audit et intelligence artificielle.
+> Bonjour ! Je vous présente Khaoula : auditrice TI certifiée CISA, qui allie audit et intelligence artificielle.
 
 ### 2 · Projet phare ✅
 > Mon projet phare : transformer les rapports d'audit publics en fiches de constat. Un script convertit le rapport ; guidée par mon fichier de contexte, l'IA rédige en quelques minutes une fiche par constat. Mon temps va à vérifier chaque fiche contre le rapport, avant de la valider.

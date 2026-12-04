@@ -253,3 +253,36 @@ Modèle :
 - **Demande** : générer une vidéo qui réunit les 7 clips.
 - **Résultat** : `scripts/assembler_v1.py` met les 7 clips bout à bout et place chaque voix au moment prévu → `out/video1-complete.mp4`, **2 min 00 exactement**, avec la voix. La voix de v1-03 (19,3 s) finit à 53,25 s, juste avant celle de v1-04 (53,35 s) : pas de chevauchement.
 - **Reste pour la version finale** : musique et signature sonore, titres (Playfair Display, Montserrat) et sous-titres, au logiciel de montage.
+
+## 2026-12-04 · Claude Code · Installation du kit Editing OS (montage par le code)
+- **Demande** : suivre la recommandation du prof (cours 16 : HyperFrames + Whisper en local) et installer le kit Editing OS dans un dossier à part (choix A).
+- **Contexte fourni** : la synthèse du cours 16, `Motion-Design/editing-os-v3.zip`.
+- **Analyse du kit** : agents de montage pour vidéos face caméra, construits sur HyperFrames. Utiles pour la vidéo 1 : sous-titres, titres animés, mixage audio, transcription Whisper. Inutiles : coupe des silences et des erreurs (voix de synthèse déjà propre), images d'illustration. Pensé pour Mac et pour des reels verticaux.
+- **Résultat** : kit copié dans `Documents\editing-os`, dépendances installées (HyperFrames 0.7.106). Vérification (`hyperframes doctor`) : Node, FFmpeg et disque OK.
+- **Problèmes** : manquent le navigateur de rendu (Chrome Headless Shell) et whisper.cpp (pas de commande `brew` sous Windows) ; npm a bloqué trois scripts d'installation (esbuild, onnxruntime-node, protobufjs) ; mémoire libre faible (1,5 Go sur 15,7).
+- **Correction** : avec mon accord, les trois scripts sont autorisés et Chrome Headless Shell est téléchargé (version 152). Nouvelle vérification : le rendu est prêt. Reste whisper.cpp : version Windows officielle repérée (`whisper-bin-x64.zip`, 9,2 Mo, sur la page GitHub de ggml-org/whisper.cpp) ; le script de transcription du kit cherche whisper avec `which`, une commande absente de Windows, donc il faudra l'adapter.
+
+## 2026-12-04 · Claude Code · Whisper en local sous Windows
+- **Demande** : installer la transcription locale (Whisper) recommandée par le prof, pour les sous-titres.
+- **Résultat** :
+  - Programme officiel `whisper-bin-x64.zip` (9,2 Mo, ggml-org/whisper.cpp, version b5907) dans `Documents\editing-os\outils\whisper-cpp\`.
+  - Modèles téléchargés par le kit dans `Documents\editing-os\models\` : `small` (environ 470 Mo, français) et le détecteur de voix silero.
+  - Essai sur `v1-01` : 8,1 s de voix transcrites en 14 s, un horodatage par mot.
+- **Problème** : le script du kit cherchait Whisper avec `which` (commande Mac/Linux) et indiquait `brew install`.
+- **Correction** : `scripts/transcribe-whisper.mjs` cherche d'abord la copie locale `whisper-cli.exe`, puis utilise `where` sous Windows.
+- **Constat** : Whisper fait des fautes sur les noms (« Kaula » pour Khaoula, « alie » pour allie) et a entendu « Bonjour » au début. On gardera donc le texte exact du script pour les sous-titres, et Whisper ne servira qu'à placer chaque mot dans le temps.
+- **Suite (transcription des 7 voix)** : les 7 fichiers sont transcrits (`Documents\editing-os\video-projects\khaoula-v1\voix\*.json`, environ 9 s chacun). Le contenu correspond au script, sauf le premier mot : la voix dit « Bonjour » et non « Aslema » (confirmé par moi). Script et storyboard v1-01 mis à jour. Les autres écarts sont des fautes de Whisper (« FARR » pour phare, « Lia » pour l'IA, « piton » pour Python), pas de la voix : les sous-titres reprendront le texte du script.
+
+## 2026-12-04 · Claude Code · Montage final de la vidéo 1 avec HyperFrames
+- **Demande** : assembler la vraie vidéo 1 par le code (recommandation du cours 16), avec titres, sous-titres, musique et lien LinkedIn.
+- **Contexte fourni** : les 7 clips et les 7 voix, le tableau des titres de `scripts/v1-script.md`, les zones réservées des storyboards, la musique « Open Minded » de Kit Wheston (Unminus, licence Unminus), mon lien LinkedIn.
+- **Résultat** :
+  - `scripts/composer_v1.py` génère la composition HyperFrames `Documents\editing-os\video-projects\khaoula-v1\index.html` : 7 clips, 7 voix, 22 titres (Playfair Display et Montserrat, couleurs KHAOULA, apparition douce de 0,6 s), 41 lignes de sous-titres, fond musical. Polices et GSAP copiés en local (rendu hors ligne).
+  - Musique : coupée à 2 min, fondus d'entrée (2,5 s) et de sortie (4 s), baisse automatique sous la voix (environ −37 dB sous la voix à −22 dB). Fichier gardé hors du dépôt (licence à documenter).
+  - Vérification `hyperframes check` : 0 erreur, mise en page OK, 9/9 tests de contraste WCAG AA.
+  - Rendu : `renders/video1-finale.mp4`, 1920 × 1080, 24 i/s, 2 min 00, 147 Mo, en 7 min 8 s.
+- **Problèmes et corrections** :
+  - Premier passage de `check` : 8 erreurs (titres simultanés sur une même piste, sorties sans « hard kill », registre des timelines non initialisé) → une piste par titre qui en chevauche un autre, `tl.set` après chaque fondu de sortie.
+  - Les horaires des mots donnés par Whisper (modèle small) étaient faux par endroits (« projet » étalé de 1,7 à 4,6 s) → sous-titres calés sur les pauses réelles de la voix ; Whisper sert de contrôle du texte.
+  - Lignes de sous-titres coupées sur « le » ou « de » → une ligne ne se termine plus sur un petit mot.
+  - Première musique trop basse (−49 dB sous la voix, inaudible) → volume relevé et compression adoucie.
