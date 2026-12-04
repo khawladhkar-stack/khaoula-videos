@@ -3,7 +3,7 @@
 //   B 6–9 s    les arches s'effacent ; « Merci de votre attention… et Beslema ! » (titre au tiers gauche, au montage)
 //   C 9–12 s   la porte se referme dans la nuit, le zellige revient des bords ; logo KHAOULA au centre (au montage)
 // Même construction que v1-07-conclusion : la vidéo 3 se ferme comme la vidéo 1.
-// Voix : assets/voix/v3-08.m4a à partir de 0,8 s (en attendant le fichier : voixFactice()).
+// Voix : assets/voix/v3-08.m4a à partir de 0,5 s (8,8 s) 
 (() => {
   const PORTE = { x: 1350, base: H + 40, w: 1000, h: 1000 };
   const CX = 960, CY = 540;
@@ -16,7 +16,7 @@
     if (t >= 9) { push(); noStroke(); fill(KH.ivoire); beginShape(); archePts(PORTE.x, PORTE.base, PORTE.w, PORTE.h).forEach(([a, b]) => vertex(a, b)); endShape(CLOSE); pop(); }   // aplat uni : au pinceau, il disparaissait
     arche(PORTE.x, PORTE.base, PORTE.w, PORTE.h, { trace: ease(seg(t, .2, 1.2)), trait: 1.6, double: 16, clous: true, cle: 'cadre8' });
     narratriceImage(PORTE.x, H + 70, 1000, {
-      t, bouche: parleVoix(t, 'v3-08', .8), alpha: ease(seg(t, .2, .8)), dy: 40 * (1 - easeOut(seg(t, .2, 1.0))), decalageCligne: 1.3,
+      t, bouche: parleVoix(t, 'v3-08', .5), alpha: ease(seg(t, .2, .8)), dy: 40 * (1 - easeOut(seg(t, .2, 1.0))), decalageCligne: 1.3,
     });
     pop();
   }

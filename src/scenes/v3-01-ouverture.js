@@ -2,7 +2,7 @@
 //   A 0–2,6 s   le zellige or renaît sur le bleu nuit, une arche se trace puis s'ouvre sur l'ivoire (titre « La Tunisie » au centre, au montage)
 //   B 2,6–11 s  la narratrice salue ; la carte de la Tunisie se trace au fil d'or ; montagne, vague, dune ; point rouge sur Tunis
 //   C 11–13 s   la petite montagne s'éclaire, la caméra plonge dedans (vers le clip du nord)
-// Voix : assets/voix/v3-01.m4a à partir de 3,0 s (en attendant le fichier : voixFactice()).
+// Voix : assets/voix/v3-01.m4a à partir de 3,0 s.
 (() => {
   const CX = 960, CY = 540;
   const ARCHE = { w: 420, h: 600, base: 840 };
