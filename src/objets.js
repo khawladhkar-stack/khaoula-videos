@@ -251,3 +251,49 @@ function brosse(x, y, s, o = {}) {
   for (let i = 0; i < 7; i++) { const bx = -s * .38 + i * s * .127; inkLine([[bx, -s * .06], [bx + Math.sin(i) * s * .03, s * .12]], 1, KH.encre, 'inkfine', 0); }
   pop();
 }
+
+// ---------- Paysages de la vidéo 3 ----------
+const OLIVE = '#5F6B3A';   // exception validée (storyboard v3-02) : vert olive sourd, seulement dans le clip du nord
+
+// crete(base, amp, graine, dx, col) : une ligne de montagnes en lavis, fermée vers le bas de l'écran
+//   base : hauteur moyenne (y) ; amp : hauteur des sommets ; dx : décalage horizontal (parallaxe)
+function crete(base, amp, graine, dx, col, o = {}) {
+  const P = [];
+  for (let x = -120; x <= W + 120; x += 40) {
+    const u = (x + dx) * .0022 + graine * 7.1;
+    P.push([x, base - amp * (.55 * Math.sin(u * 2.1) + .3 * Math.sin(u * 4.7 + 1.3) + .15 * Math.sin(u * 9.3 + 2.1) + .45)]);
+  }
+  boilSeed((o.cle ?? 'crete') + graine);
+  paint([...P, [W + 120, H + 300], [-120, H + 300]], { wash: col, ink: o.ink ?? null, sw: o.sw ?? 1 });
+}
+
+// chenLiege(x, base, h, k, o) : chêne-liège au pinceau ; k = 0..1 pousse (tronc d'abord, puis feuillage)
+//   tronc or (l'écorce récoltée), feuillage en masses (o.feuille, vert olive par défaut)
+function chenLiege(x, base, h, k, o = {}) {
+  if (k <= 0) return;
+  const cle = o.cle ?? 'chene', kt = clamp(k / .5), kf = clamp((k - .45) / .55), tronc = o.tronc ?? KH.or;
+  boilSeed(cle + ':tronc');
+  const T = [[x, base], [x - h * .03, base - h * .25], [x + h * .02, base - h * .45], [x - h * .02, base - h * .58]];
+  inkLine(T.slice(0, Math.max(2, Math.ceil(T.length * kt))), h * .032, tronc, 'ink', .5);
+  if (kt >= 1) {   // trois branches
+    inkLine([[x, base - h * .45], [x - h * .2, base - h * .62]], h * .022, tronc, 'ink', .4);
+    inkLine([[x, base - h * .5], [x + h * .22, base - h * .66]], h * .022, tronc, 'ink', .4);
+  }
+  if (kf > 0) {
+    const f = o.feuille ?? mixCol(OLIVE, KH.bleuNuit, .2), vent = o.vent ?? 0;
+    [[-.2, -.7, .26], [.22, -.72, .26], [0, -.85, .3], [-.05, -.68, .22]].forEach(([dx, dy, r], i) => {
+      boilSeed(cle + ':f' + i);
+      const rr = h * r * easeOut(kf);
+      paint(ellPts(x + h * dx + vent * (i % 2 ? 1 : -1), base + h * dy, rr, rr * .62, 18, .25),
+        { wash: f, ink: mixCol(f, KH.encre, .4), sw: .6 });
+    });
+  }
+}
+
+// oiseau(x, y, s, phase, o) : silhouette simple à l'encre qui bat des ailes (phase en radians)
+function oiseau(x, y, s, phase, o = {}) {
+  const f = Math.sin(phase), col = o.couleur ?? KH.encre;
+  boilSeed(o.cle ?? 'oiseau');
+  inkLine([[x - s, y - s * .45 * f], [x - s * .45, y - s * .1 * f - s * .05], [x, y + s * .08]], o.trait ?? 2.2, col, 'ink', .6);
+  inkLine([[x, y + s * .08], [x + s * .45, y - s * .1 * f - s * .05], [x + s, y - s * .45 * f]], o.trait ?? 2.2, col, 'ink', .6);
+}

@@ -308,3 +308,5 @@ Modèle :
 - **Storyboard v3-08-conclusion validé** : la narratrice revient, quatre petites arches résument le voyage, « Saha ! », l'arche se referme sur le zellige et le logo. **Les 8 storyboards de la vidéo 3 sont validés.**
 - **Scène v3-01-ouverture construite** : `src/scenes/v3-01-ouverture.js` (13 s) ; nouveaux dans `src/khaoula.js` : `carteTunisie()` (contour simplifié d'environ 35 points, tracé progressif), `carteXY()`, `signeMontagne()`, `signeVague()`, `signeDune()`. Voix provisoire (`voixFactice`) en attendant `assets/voix/v3-01.m4a`. Première planche : carte trop petite et trait trop fin → carte agrandie (hauteur 680 → 780 px), trait et signes épaissis. Vidéo : `out/v3-01-ouverture.mp4`.
 - **Clip v3-01 validé** (vidéo avec voix provisoire).
+- **Scène v3-02-nord construite** : `src/scenes/v3-02-nord.js` (11 s) ; nouveaux dans `src/objets.js` : `OLIVE`, `crete()`, `chenLiege()`, `oiseau()`. Problème à la première planche : la mer apparaissait comme un rectangle plaqué, puis restait cachée derrière les collines → mer dessinée par-dessus avec un rivage courbe et un liseré de sable. Troncs affinés. Vidéo : `out/v3-02-nord.mp4`.
+- **Clip v3-02 validé**.
