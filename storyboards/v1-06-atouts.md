@@ -1,8 +1,8 @@
-# Storyboard — v1-07-atouts (vidéo 1, ce que j'apporte)
+# Storyboard — v1-06-atouts (vidéo 1, ce que j'apporte)
 
 > Statut : **validé le 1er décembre 2026**.
-> Fichiers prévus : scène `src/scenes/v1-07-atouts.js`, vidéo `out/v1-07-atouts.mp4`.
-> Place au montage : **après `v1-04-parcours`, avant `v1-05-conclusion`** (voir `scripts/v1-script.md`).
+> Fichiers prévus : scène `src/scenes/v1-06-atouts.js`, vidéo `out/v1-06-atouts.mp4`.
+> Place au montage : **après `v1-05-parcours`, avant `v1-07-conclusion`** (voir `scripts/v1-script.md`).
 
 ## En bref
 
@@ -13,19 +13,19 @@
 | **Logline** | Un pont d'or relie le monde de l'audit et celui des données ; puis trois gestes montrent comment j'utilise l'IA : je l'encadre, je vérifie, je documente. |
 | **Voix (validée)** | « Mon atout : je parle le langage des auditeurs et celui des données. Je sais encadrer l'IA par des règles, vérifier ses résultats et documenter chaque étape, comme dans une mission d'audit. » |
 | **Narratrice** | En petit, en bas à droite. |
-| **Raccords** | Entrée : v1-04 se termine sur l'écran or pâle (l'arche de lumière). Sortie : on revient à l'or pâle plein écran, car v1-05 commence ainsi. |
+| **Raccords** | Entrée : v1-05 se termine sur l'écran or pâle (l'arche de lumière). Sortie : on revient à l'or pâle plein écran, car v1-07 commence ainsi. |
 
 ## Palette et motifs
 
-- Fond **ivoire** (l'or pâle de v1-04 se pose), objets bleu nuit et or.
+- Fond **ivoire** (l'or pâle de v1-05 se pose), objets bleu nuit et or.
 - Motifs : arche ; zellige (en grille fine autour de l'étoile, plan B).
 - **Rouge** : le cœur du sceau, à la fin.
 
 ## Plans minutés
 
-### A · 0,0 – 4,5 s · Deux langages · [entrée : l'or pâle de v1-04 devient ivoire]
+### A · 0,0 – 4,5 s · Deux langages · [entrée : l'or pâle de v1-05 devient ivoire]
 
-- **Ce qu'on voit** : à gauche, les objets de l'audit déjà vus (la médaille et une fiche de constat) ; à droite, ceux des données (le petit tableau de bord de v1-06 et des points bien rangés). Un **pont d'or** (un fil en arc) se tend de l'un à l'autre, et une petite lumière le parcourt dans les deux sens.
+- **Ce qu'on voit** : à gauche, les objets de l'audit déjà vus (la médaille et une fiche de constat) ; à droite, ceux des données (le petit tableau de bord de v1-04 et des points bien rangés). Un **pont d'or** (un fil en arc) se tend de l'un à l'autre, et une petite lumière le parcourt dans les deux sens.
 - **L'événement** : les deux mondes sont reliés.
 - **Lectures** :
   - 0,0 – 1,2 s : la lumière se pose, les deux groupes d'objets apparaissent (gauche puis droite).
@@ -51,7 +51,7 @@
 
 ### D · 11,0 – 15,0 s · Je documente · [sortie : arche de lumière or pâle plein écran]
 
-- **Ce qu'on voit** : des pages se posent l'une sur l'autre et se referment en un **dossier** bleu nuit ; le sceau se pose dessus. Puis une arche de lumière or pâle s'ouvre depuis le dossier et remplit l'écran : l'image d'où part la conclusion `v1-05`.
+- **Ce qu'on voit** : des pages se posent l'une sur l'autre et se referment en un **dossier** bleu nuit ; le sceau se pose dessus. Puis une arche de lumière or pâle s'ouvre depuis le dossier et remplit l'écran : l'image d'où part la conclusion `v1-07`.
 - **L'événement** : chaque étape est tracée, le travail est prêt à être audité.
 - **Lectures** :
   - 11,0 – 12,4 s : les pages s'empilent et le dossier se ferme.
@@ -63,7 +63,7 @@
 - [x] Un événement par plan ; une lecture à la fois.
 - [x] Aucun texte dans l'animation ; titres au montage.
 - [x] Objets et gestes déjà vus dans la vidéo (médaille, fiche, étoile, loupe, fil, sceau) : la conclusion de mon argument se lit sans effort.
-- [x] Raccords exacts avec v1-04 (entrée) et v1-05 (sortie).
+- [x] Raccords exacts avec v1-05 (entrée) et v1-07 (sortie).
 - [x] Deux motifs par plan au plus ; une seule touche rouge.
 
 ## À construire

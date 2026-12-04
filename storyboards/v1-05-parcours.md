@@ -1,7 +1,7 @@
-# Storyboard — v1-04-parcours (vidéo 1, mon parcours)
+# Storyboard — v1-05-parcours (vidéo 1, mon parcours)
 
 > Statut : **validé le 1er décembre 2026** (voix validée, narratrice en petit dans un coin, clip suivant : la conclusion).
-> Fichiers prévus : scène `src/scenes/v1-04-parcours.js`, vidéo `out/v1-04-parcours.mp4`.
+> Fichiers prévus : scène `src/scenes/v1-05-parcours.js`, vidéo `out/v1-05-parcours.mp4`.
 > Source du contenu : `CLAUDE.md`, section « Qui je suis ».
 
 ## En bref
@@ -110,4 +110,4 @@
 
 1. Voix : validée.
 2. Narratrice : en petit, en bas à droite, pendant tout le clip (c'est mon histoire qu'elle raconte).
-3. Clip suivant : `v1-05`, la conclusion de la vidéo 1.
+3. Clip suivant : `v1-07`, la conclusion de la vidéo 1.

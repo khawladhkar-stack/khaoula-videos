@@ -1,10 +1,10 @@
-// v1-06-donnees.js : le second projet, les données de la SAAQ (20 s). Storyboard : storyboards/v1-06-donnees.md
-// Au montage : après v1-03, avant v1-04 (commence et finit sur l'ivoire avec le parchemin au centre).
+// v1-04-donnees.js : le second projet, les données de la SAAQ (20 s). Storyboard : storyboards/v1-04-donnees.md
+// Au montage : après v1-03, avant v1-05 (commence et finit sur l'ivoire avec le parchemin au centre).
 //   A 0–4 s      le parchemin s'envole ; une pluie de points remplit 7 colonnes      (chiffre : en haut)
 //   B 4–9 s      le flot traverse 5 étapes (loupe, graphique, brosse, presse, cadre)  (titre : sous les stations)
 //   C 9–16 s     le tableau de bord se construit ; une case rouge, un fil vers sa barre (titre : à gauche du cadre)
 //   D 16–20 s    le tableau se range dans le parchemin, qui revient au centre
-//   node render.mjs --loop=v1-06-donnees --clip --out=out/v1-06-donnees.mp4
+//   node render.mjs --loop=v1-04-donnees --clip --out=out/v1-04-donnees.mp4
 (() => {
   const COL = { x0: 330, pas: 95, w: 66, base: 820, h: 380 };
   const ST = [1250, 1530, 1810, 2090, 2370], FY = 600;           // les 5 stations et la hauteur du flot
@@ -96,10 +96,10 @@
     }
 
     // ----- la narratrice, en petit, en bas à droite -----
-    const parle = t > .8 && t < 18.6 ? voixFactice(t - .8) : 0;
+    const parle = parleVoix(t, 'v1-04', 1.35);
     narratriceImage(1730, H + 25, 380, { t, bouche: parle, alpha: ease(seg(t, .3, 1.1)) * (1 - ease(seg(t, 19.0, 19.8))), decalageCligne: 1.7 });
   }
 
-  LOOPS['v1-06-donnees'] = scene;
-  LOOPS['v1-06-donnees'].len = 20;
+  LOOPS['v1-04-donnees'] = scene;
+  LOOPS['v1-04-donnees'].len = 20;
 })();

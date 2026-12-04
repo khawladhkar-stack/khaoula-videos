@@ -231,3 +231,25 @@ Modèle :
 - **Correction** : formulation sans chiffre inventé (version B), fusionnée avec la phrase précédente : 44 mots au lieu de 40, environ 18 s de voix.
 - **À venir** : la phrase d'ouverture dure 7,4 s avec cette voix, contre 5 s prévues dans v1-01 → allonger le moment où la narratrice parle quand le fichier `v1-01` sera prêt.
 - **Suite (section 3, sans / avec contexte)** : même idée prolongée : « Avec mon contexte, chaque cause est appuyée par le rapport, l'IA retrouve le découpage humain, **et j'ai moins à corriger**. » Formulation prouvée par l'essai (sans contexte, l'IA invente une cause), sans parler de temps non mesuré. 48 mots au lieu de 45 (environ 19 s pour un clip de 18 s, à vérifier avec la vraie voix).
+
+## 2026-12-04 · Claude Code · Bouche de la narratrice synchronisée sur la vraie voix
+- **Demande** : faire suivre la bouche de la narratrice aux 7 fichiers de voix générés avec Clipchamp.
+- **Contexte fourni** : les 7 fichiers audio, `scripts/v1-script.md`, les scènes v1-01 à v1-07.
+- **Résultat** :
+  - `scripts/extraire_voix.py` : mesure le volume de chaque voix 24 fois par seconde (une valeur par image) et écrit `src/voix-v1.js`.
+  - `parleVoix(t, clip, début)` dans `src/personnage.js` remplace la voix factice : la bouche s'ouvre selon le vrai volume et se ferme dans les pauses.
+  - Durées par clip : v1-01 8,2 s · v1-02 17,3 s · v1-03 19,3 s · v1-06 17,8 s · v1-04 15,1 s · v1-07 11,9 s · v1-05 9,0 s.
+  - Débuts de la voix : v1-01 à 6,5 s (au lieu de 7,6, pour finir avant le pinceau de sortie) ; v1-02 et v1-04 à 0,6 s ; v1-06 à 1,35 s (laisse finir la voix de v1-03, qui déborde de 1,3 s au montage) ; v1-07 à 0,8 s ; v1-05 à 1,8 s (au lieu de 3,2 : la voix finit à 10,8 s, sur la fermeture de la porte).
+- **Problème** : j'avais numéroté les fichiers audio dans l'ordre du montage (1 à 7), alors que le code cherchait chaque fichier par le nom de son clip (v1-06 passe avant v1-04 au montage). Les durées ne correspondaient pas : la conclusion semblait durer 15 s.
+- **Correction** : fichiers renommés selon le nom du clip (montage n° 4 → `v1-06`, n° 5 → `v1-04`, n° 6 → `v1-07`, n° 7 → `v1-05`) ; tout tient dans les clips sans les allonger.
+- **Rendu** : les 7 clips sont re-rendus avec la bouche synchronisée (`out/v1-0X-….mp4`, image seule pour le montage) ; une version de contrôle avec la voix placée au bon moment (`out/v1-0X-…-voix.mp4`). Ordre du montage : v1-01, v1-02, v1-03, v1-06, v1-04, v1-07, v1-05.
+
+## 2026-12-04 · Claude Code · Clips renumérotés dans l'ordre du montage
+- **Demande** : que les clips suivent l'ordre chronologique du script : 1 ouverture, 2 projet phare, 3 contexte, 4 données, 5 parcours, 6 ce que j'apporte, 7 conclusion.
+- **Problème** : les numéros suivaient l'ordre de création (les clips « données » et « atouts » ajoutés après coup s'appelaient v1-06 et v1-07) ; dans le dossier `out/`, les vidéos apparaissaient dans le désordre, et cela avait déjà causé l'erreur de correspondance des fichiers de voix.
+- **Correction** : renommage partout (scènes, storyboards, voix, vidéos, références dans le script, les storyboards et `studio.html`) : v1-06-donnees → **v1-04-donnees**, v1-04-parcours → **v1-05-parcours**, v1-07-atouts → **v1-06-atouts**, v1-05-conclusion → **v1-07-conclusion**. Les fichiers de voix reprennent ma numérotation d'origine (ordre du montage). Les entrées précédentes de ce journal gardent les anciens noms.
+
+## 2026-12-04 · Claude Code · Vidéo 1 assemblée (version de contrôle)
+- **Demande** : générer une vidéo qui réunit les 7 clips.
+- **Résultat** : `scripts/assembler_v1.py` met les 7 clips bout à bout et place chaque voix au moment prévu → `out/video1-complete.mp4`, **2 min 00 exactement**, avec la voix. La voix de v1-03 (19,3 s) finit à 53,25 s, juste avant celle de v1-04 (53,35 s) : pas de chevauchement.
+- **Reste pour la version finale** : musique et signature sonore, titres (Playfair Display, Montserrat) et sous-titres, au logiciel de montage.

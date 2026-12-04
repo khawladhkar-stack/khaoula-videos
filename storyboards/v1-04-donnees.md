@@ -1,8 +1,8 @@
-# Storyboard — v1-06-donnees (vidéo 1, le second projet : les données)
+# Storyboard — v1-04-donnees (vidéo 1, le second projet : les données)
 
 > Statut : **validé le 1er décembre 2026**.
-> Fichiers prévus : scène `src/scenes/v1-06-donnees.js`, vidéo `out/v1-06-donnees.mp4`.
-> Place au montage : **après `v1-03-contexte`, avant `v1-04-parcours`** (voir `scripts/v1-script.md`).
+> Fichiers prévus : scène `src/scenes/v1-04-donnees.js`, vidéo `out/v1-04-donnees.mp4`.
+> Place au montage : **après `v1-03-contexte`, avant `v1-05-parcours`** (voir `scripts/v1-script.md`).
 > Source : ma présentation « Accidents routiers au Québec, 2016-2022 » (886 795 enregistrements, 7 fichiers annuels, 9 scripts, 5 étapes : profiler, diagnostiquer, nettoyer, analyser, visualiser).
 
 ## En bref
@@ -13,8 +13,8 @@
 | **Rôle** | Montrer que je sais aussi traiter de **grosses données** : une masse brute devient un tableau de bord qui répond à une question. |
 | **Logline** | Une pluie de petits points (les accidents) remplit sept colonnes, une par année ; le flot traverse cinq étapes de traitement, puis se range en graphiques dans un tableau de bord où une case rouge désigne le moment le plus grave. |
 | **Voix (validée)** | « Deuxième exemple : 886 795 rapports d'accident de la SAAQ, de 2016 à 2022. Avec neuf scripts Python reproductibles, j'ai profilé, nettoyé et analysé ces données, jusqu'à un tableau de bord qui montre quand et où les accidents sont les plus graves. » |
-| **Narratrice** | En petit, en bas à droite (comme dans v1-02 et v1-04). |
-| **Raccords** | Entrée : v1-03 se termine sur l'écran ivoire avec le parchemin au centre. Sortie : on revient au même écran (ivoire, parchemin au centre), car v1-04 commence ainsi. Le parchemin devient le fil rouge de la méthode. |
+| **Narratrice** | En petit, en bas à droite (comme dans v1-02 et v1-05). |
+| **Raccords** | Entrée : v1-03 se termine sur l'écran ivoire avec le parchemin au centre. Sortie : on revient au même écran (ivoire, parchemin au centre), car v1-05 commence ainsi. Le parchemin devient le fil rouge de la méthode. |
 
 ## Palette et motifs
 
@@ -62,7 +62,7 @@
 
 ### D · 16,0 – 20,0 s · Retour à la méthode · [sortie : retour à l'écran ivoire avec le parchemin au centre]
 
-- **Ce qu'on voit** : le tableau de bord se replie et rétrécit en une petite carte, qui glisse et se range dans le parchemin qui redescend au centre et se déroule. On termine sur l'écran ivoire, parchemin au centre : exactement l'image d'où part `v1-04-parcours`.
+- **Ce qu'on voit** : le tableau de bord se replie et rétrécit en une petite carte, qui glisse et se range dans le parchemin qui redescend au centre et se déroule. On termine sur l'écran ivoire, parchemin au centre : exactement l'image d'où part `v1-05-parcours`.
 - **L'événement** : ce projet rejoint la même méthode (contexte, vérification, documentation).
 - **Lectures** :
   - 16,0 – 17,4 s : le tableau de bord se replie (l'œil le suit).
@@ -74,7 +74,7 @@
 - [x] Aucun texte, aucun chiffre dans l'animation ; graphiques muets, chiffres et titres au montage.
 - [x] Aucun logo (ni SAAQ, ni Données Québec) : la source sera citée dans le README et, si besoin, en petit au montage.
 - [x] Une seule touche rouge ; deux motifs par plan au plus.
-- [x] Raccords exacts avec v1-03 (entrée) et v1-04 (sortie).
+- [x] Raccords exacts avec v1-03 (entrée) et v1-05 (sortie).
 
 ## À construire
 

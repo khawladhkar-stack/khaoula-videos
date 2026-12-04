@@ -1,10 +1,10 @@
-// v1-07-atouts.js : ce que j'apporte (15 s). Storyboard : storyboards/v1-07-atouts.md
-// Au montage : après v1-04, avant v1-05 (commence et finit sur l'or pâle plein écran).
+// v1-06-atouts.js : ce que j'apporte (15 s). Storyboard : storyboards/v1-06-atouts.md
+// Au montage : après v1-05, avant v1-07 (commence et finit sur l'or pâle plein écran).
 //   A 0–4,5 s    l'audit à gauche, les données à droite, un pont d'or les relie   (titre : en haut)
 //   B 4,5–8 s    j'encadre l'IA : une grille de zellige autour de l'étoile, qui la retient
 //   C 8–11 s     je vérifie : la loupe sur la fiche, le fil vers la source
 //   D 11–15 s    je documente : pages, dossier, sceau ; arche de lumière plein écran (titre : centre)
-//   node render.mjs --loop=v1-07-atouts --clip --out=out/v1-07-atouts.mp4
+//   node render.mjs --loop=v1-06-atouts --clip --out=out/v1-06-atouts.mp4
 (() => {
   const OR_PALE = mixCol(KH.or, KH.ivoire, .6);
   const ETOILE = { x: 960, y: 470, r: 80 }, CADRE = 230;
@@ -92,7 +92,7 @@
         push(); translate(D.x, sy); scale(1 + ec, 1 - ec); translate(-D.x, -sy); sceau(D.x, sy, 62, { cle: 'dSceau' }); pop();
       }
     }
-    // l'arche de lumière or pâle remplit l'écran (comme à la fin de v1-04)
+    // l'arche de lumière or pâle remplit l'écran (comme à la fin de v1-05)
     const qa = seg(t, 13.2, 15);
     if (qa > 0) {
       const s = lerp(.15, 7, easeIn(qa)), ax = D.x, ay = lerp(D.y, H / 2, ease(qa));
@@ -102,10 +102,10 @@
     }
 
     // ----- la narratrice, en petit, en bas à droite -----
-    const parle = t > .8 && t < 13.2 ? voixFactice(t - .8) : 0;
+    const parle = parleVoix(t, 'v1-06', .8);
     narratriceImage(1730, H + 25, 380, { t, bouche: parle, alpha: ease(seg(t, .3, 1.1)) * (1 - ease(seg(t, 14.0, 14.8))), decalageCligne: 3.0 });
   }
 
-  LOOPS['v1-07-atouts'] = scene;
-  LOOPS['v1-07-atouts'].len = 15;
+  LOOPS['v1-06-atouts'] = scene;
+  LOOPS['v1-06-atouts'].len = 15;
 })();

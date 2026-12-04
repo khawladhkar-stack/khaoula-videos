@@ -1,10 +1,10 @@
-// v1-04-parcours.js : mon parcours (19 s). Storyboard : storyboards/v1-04-parcours.md
+// v1-05-parcours.js : mon parcours (19 s). Storyboard : storyboards/v1-05-parcours.md
 //   A 0–3 s      le parchemin de v1-03 s'enroule, le fil d'or part vers la droite
 //   B 3–8 s      Tunisie : porte bleue, jasmin, registres, 9 étoiles (9 ans)   (titre : au-dessus du fil)
 //   C 8–11 s     la médaille du CISA s'accroche au fil                         (titre : sous la médaille)
 //   D 11–15 s    la mer, la nuit d'hiver au Québec, l'étoile de l'IA s'allume  (titre : en haut)
 //   E 15–19 s    recul, l'audit et l'IA se nouent, une arche de lumière s'ouvre (titre : centre)
-// Narratrice en petit en bas à droite.  node render.mjs --loop=v1-04-parcours --clip --out=out/v1-04-parcours.mp4
+// Narratrice en petit en bas à droite.  node render.mjs --loop=v1-05-parcours --clip --out=out/v1-05-parcours.mp4
 (() => {
   const Y = 600, X0 = 300, XFIN = 4000;                         // le fil, dans le monde
   const ANNEES = Array.from({ length: 9 }, (_, i) => 760 + i * 90);
@@ -102,7 +102,7 @@
     }
 
     // ----- la narratrice, en petit, en bas à droite -----
-    const parle = t > .8 && t < 17.6 ? voixFactice(t - .8) : 0;
+    const parle = parleVoix(t, 'v1-05', .6);
     narratriceImage(1730, H + 25, 380, { t, bouche: parle, alpha: ease(seg(t, .4, 1.2)) * (1 - ease(seg(t, 18.2, 19))), decalageCligne: 2.0 });
 
     // ----- A : le parchemin de v1-03 s'enroule et glisse vers le départ du fil (en coordonnées d'écran) -----
@@ -115,6 +115,6 @@
   // trajet du parchemin : du centre de l'écran (fin de v1-03) jusqu'au départ du fil
   const toScreenFil = q => [lerp(W / 2, X0 - (960 - W / 2), ease(q)), lerp(H / 2, Y - 40, ease(q))];
 
-  LOOPS['v1-04-parcours'] = scene;
-  LOOPS['v1-04-parcours'].len = 19;
+  LOOPS['v1-05-parcours'] = scene;
+  LOOPS['v1-05-parcours'].len = 19;
 })();

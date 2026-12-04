@@ -109,5 +109,5 @@
 
 1. Voix : validée.
 2. Narratrice : voix seule (l'écran partagé occupe toute la largeur).
-3. Clip suivant : `v1-04`, le parcours (Tunisie, 9 ans d'audit, CISA, AEC en IA).
+3. Clip suivant : `v1-05`, le parcours (Tunisie, 9 ans d'audit, CISA, AEC en IA).
 4. Mention « un seul essai par niveau : des tendances, pas une preuve » : ajoutée au montage, en petit, pendant le plan D.

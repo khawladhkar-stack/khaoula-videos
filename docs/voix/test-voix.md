@@ -61,10 +61,10 @@ Pour que je puisse synchroniser la bouche de la narratrice, exporte **un fichier
 | `assets/voix/v1-01.wav` | Ouverture | environ 7 s |
 | `assets/voix/v1-02.wav` | Projet phare | environ 17 s |
 | `assets/voix/v1-03.wav` | Sans / avec contexte | environ 17 s |
-| `assets/voix/v1-06.wav` | Les données | environ 18 s |
-| `assets/voix/v1-04.wav` | Parcours | environ 17 s |
-| `assets/voix/v1-07.wav` | Ce que j'apporte | environ 13 s |
-| `assets/voix/v1-05.wav` | Conclusion | environ 8 s |
+| `assets/voix/v1-04.wav` | Les données | environ 18 s |
+| `assets/voix/v1-05.wav` | Parcours | environ 17 s |
+| `assets/voix/v1-06.wav` | Ce que j'apporte | environ 13 s |
+| `assets/voix/v1-07.wav` | Conclusion | environ 8 s |
 
 - Format : **WAV** (ou MP3 si l'outil ne propose rien d'autre), 44,1 ou 48 kHz.
 - Pas de musique ni de blanc au début : la phrase commence tout de suite.
