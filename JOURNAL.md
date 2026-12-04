@@ -298,3 +298,11 @@ Modèle :
 - **Suite, inspiration et Tunis** : deux films de « The Dreamer Wild and Free » regardés (sans voix : images seulement), idées notées dans `scripts/v3-script.md` sans réutiliser leurs images. À ma demande, Tunis ajoutée au clip de la côte (flamants roses du lac, médina) : clip 3 passé à 18 s, nord à 13 s, sud à 14 s ; total 2 min, environ 211 mots.
 - **Suite** : « montagnes de Kroumirie » remplacé par « autour d'Aïn Draham, les montagnes… » (nom plus connu, plus facile à prononcer pour la voix).
 - **Script de la vidéo 3 validé** (4 décembre 2026).
+- **Storyboard v3-01-ouverture validé** : zellige et arche de la vidéo 1, narratrice, carte de la Tunisie au fil d'or (montagne, vague, dune, point rouge sur Tunis), plongée vers le nord. Durée 13 s (prise au clip du nord, 11 s).
+- **Storyboard v3-02-nord validé** : crêtes dans la brume, chênes-lièges, envol vers la mer. Exception à la palette choisie par moi : un vert olive sourd (#5F6B3A), seulement dans ce clip, parce que la voix dit « vertes toute l'année ».
+- **Storyboard v3-03-cote validé** : Tabarka, Sidi Bou Saïd, Djerba, puis Tunis au crépuscule (flamants roses, Porte de France) ; le soleil couchant devient le sable du sud.
+- **Storyboard v3-04-sud validé** : dunes de Douz, oasis de Tozeur, nuit étoilée ; une étoile or ouvre le chapitre de l'histoire.
+- **Storyboard v3-05-histoire validé** : fil d'or et trois arches (Carthage, El Jem, Kairouan) ; leurs lumières forment le plat du clip 6.
+- **Storyboard v3-06-table validé** : couscous du dimanche partagé (mains), guirlandes de piments rouges au soleil, pot de harissa ; deux sceaux UNESCO. Exception validée : plus de rouge dans le plan des piments (5 s).
+- **Storyboard v3-07-accueil validé** : brik et thé aux pignons, l'hôte ressert malgré le « non merci », jasmin qui couvre l'écran.
+- **Storyboard v3-08-conclusion validé** : la narratrice revient, quatre petites arches résument le voyage, « Saha ! », l'arche se referme sur le zellige et le logo. **Les 8 storyboards de la vidéo 3 sont validés.**

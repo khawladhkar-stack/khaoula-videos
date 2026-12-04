@@ -15,8 +15,8 @@
 
 | # | Clip | Durée | Mots | Images (idées pour les storyboards) |
 | --- | --- | --- | --- | --- |
-| 1 | `v3-01-ouverture` | 11 s | 26 | Zellige, arche, la narratrice salue ; la carte de la Tunisie se dessine au fil d'or |
-| 2 | `v3-02-nord` | 13 s | 16 | Montagnes d'Aïn Draham, forêt de chênes-lièges, brume verte |
+| 1 | `v3-01-ouverture` | 13 s | 26 | Zellige, arche, la narratrice salue ; la carte de la Tunisie se dessine au fil d'or |
+| 2 | `v3-02-nord` | 11 s | 16 | Montagnes d'Aïn Draham, forêt de chênes-lièges, brume verte |
 | 3 | `v3-03-cote` | 18 s | 33 | Mer, plage, porte bleue de Sidi Bou Saïd, palmier de Djerba ; puis Tunis : flamants roses sur le lac au crépuscule, Porte de France à l'entrée de la médina |
 | 4 | `v3-04-sud` | 14 s | 19 | Dunes de Douz, oasis de Tozeur, ciel étoilé du désert |
 | 5 | `v3-05-histoire` | 20 s | 33 | Trois arches qui s'allument : port de Carthage, amphithéâtre d'El Jem, minaret de Kairouan |
