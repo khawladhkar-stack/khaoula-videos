@@ -82,7 +82,7 @@
 
 ## Voix (validée, environ 45 mots)
 
-« J'ai comparé deux essais : avec et sans fichier de contexte. Sans contexte, l'IA a attribué au rapport une cause qu'il ne donne pas, et elle a découpé les constats autrement qu'un auditeur. Avec mon contexte, chaque cause est appuyée par le rapport, et l'IA retrouve le découpage humain. »
+« J'ai comparé deux essais : avec et sans fichier de contexte. Sans contexte, l'IA a attribué au rapport une cause qu'il ne donne pas, et elle a découpé les constats autrement qu'un auditeur. Avec mon contexte, chaque cause est appuyée par le rapport, l'IA retrouve le découpage humain, et j'ai moins à corriger. »
 
 ## Honnêteté des résultats
 
@@ -109,5 +109,5 @@
 
 1. Voix : validée.
 2. Narratrice : voix seule (l'écran partagé occupe toute la largeur).
-3. Clip suivant : `v1-04`, le parcours (Tunisie, 9 ans d'audit, CISA, AEC en IA).
+3. Clip suivant : `v1-05`, le parcours (Tunisie, 9 ans d'audit, CISA, AEC en IA).
 4. Mention « un seul essai par niveau : des tendances, pas une preuve » : ajoutée au montage, en petit, pendant le plan D.

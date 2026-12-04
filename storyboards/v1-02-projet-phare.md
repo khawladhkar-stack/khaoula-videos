@@ -82,7 +82,7 @@ Tout cela **sans aucun texte** dans l'animation : uniquement des objets peints (
 
 ## Voix (validée, environ 40 mots)
 
-« Mon projet phare : transformer les rapports d'audit publics en fiches de constat. Un script convertit le rapport ; guidée par mon fichier de contexte, l'IA rédige une fiche par constat. Et je vérifie chaque fiche contre le rapport source, avant de la valider. »
+« Mon projet phare : transformer les rapports d'audit publics en fiches de constat. Un script convertit le rapport ; guidée par mon fichier de contexte, l'IA rédige en quelques minutes une fiche par constat. Mon temps va à vérifier chaque fiche contre le rapport, avant de la valider. »
 
 ## Vérification des règles
 

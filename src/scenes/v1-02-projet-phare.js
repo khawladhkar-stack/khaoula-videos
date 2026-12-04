@@ -3,7 +3,7 @@
 //   B 4–8,5 s    les pages passent dans les rouleaux (script) et sortent rangées
 //   C 8,5–13,5 s le contexte se pose sur l'IA (étoile), trois fiches en sortent       (titre : en haut)
 //   D 13,5–18 s  fil or vers le paragraphe source, loupe, sceau ; iris en arche     (chiffre : tiers gauche)
-// La narratrice parle en petit, en bas à droite. Voix : voixFactice() en attendant le vrai fichier audio.
+// La narratrice parle en petit, en bas à droite. Voix : assets/voix/v1-02.m4a (parleVoix()).
 //   node render.mjs --loop=v1-02-projet-phare --clip --out=out/v1-02-projet-phare.mp4
 (() => {
   // positions dans le monde (la caméra glisse de gauche à droite, comme la chaîne)
@@ -113,7 +113,7 @@
     camEnd();
 
     // ----- la narratrice, en petit, en bas à droite (elle porte la voix) -----
-    const parle = t > .8 && t < 17.2 ? voixFactice(t - .8) : 0;
+    const parle = parleVoix(t, 'v1-02', .6);
     narratriceImage(1730, H + 25, 380, { t, bouche: parle, alpha: ease(seg(t, .6, 1.4)), decalageCligne: 1.1 });
 
     // ----- transitions -----

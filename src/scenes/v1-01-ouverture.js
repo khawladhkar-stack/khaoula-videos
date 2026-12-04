@@ -3,7 +3,7 @@
 //   B 3,5–6 s   une arche se trace puis s'ouvre sur l'ivoire
 //   C 6–13,5 s  la narratrice apparaît et présente Khaoula (zone du titre : tiers gauche, au montage)
 //   D 13,5–16 s pause, puis brushWipe lent ivoire et or vers le clip suivant (projet phare)
-// Voix : voixFactice() en attendant le vrai fichier audio.
+// Voix : assets/voix/v1-01.m4a (bouche synchronisée par parleVoix()).
 (() => {
   const CX = 960, CY = 540;
   const ARCHE = { w: 420, h: 600, base: 840 };                 // arche du plan B, en coordonnées du monde
@@ -48,8 +48,8 @@
       boilSeed('fleur' + i);
       jasmin(x0 + 45 * Math.sin(q * 5 + ph), lerp(-60, H + 60, easeIn(q) * .4 + q * .6), 26, { rot: ph + q * 3, encre: mixCol(KH.or, KH.ivoire, .2), trait: .3 });
     });
-    // la narratrice : fondu d'entrée en montant, puis elle parle de 7,6 à 12,6 s
-    const parle = t > 7.6 && t < 12.6 ? voixFactice(t - 7.6) : 0;
+    // la narratrice : fondu d'entrée en montant, puis elle parle dès 6,5 s (vraie voix, 8,2 s)
+    const parle = parleVoix(t, 'v1-01', 6.5);
     narratriceImage(1350, H + 70, 1000, {
       t, bouche: parle, alpha: ease(seg(t, 6.0, 6.6)), dy: 40 * (1 - easeOut(seg(t, 6.0, 6.8))), decalageCligne: 2.57,
     });

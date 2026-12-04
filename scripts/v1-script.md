@@ -9,35 +9,35 @@
 Les 5 clips animés font **85 s**, et leurs phrases environ **160 mots** (70 s de voix). La vidéo visée fait 2 min 15. Je propose :
 
 1. **Deux nouveaux clips** qui renforcent le message « audit + IA » :
-   - `v1-06-donnees` (20 s) : mon second projet, les accidents routiers au Québec (preuve de compétences en données) ;
-   - `v1-07-atouts` (15 s) : ce que j'apporte à un employeur.
-2. **Une durée finale de 2 min environ** au lieu de 2 min 15. Le total des trois vidéos reste dans la fourchette de l'énoncé (6 à 8 min) : environ 6 min 45 au lieu de 7 min. Si tu préfères garder 2 min 15, on allongera le clip `v1-07`.
+   - `v1-04-donnees` (20 s) : mon second projet, les accidents routiers au Québec (preuve de compétences en données) ;
+   - `v1-06-atouts` (15 s) : ce que j'apporte à un employeur.
+2. **Une durée finale de 2 min environ** au lieu de 2 min 15. Le total des trois vidéos reste dans la fourchette de l'énoncé (6 à 8 min) : environ 6 min 45 au lieu de 7 min. Si tu préfères garder 2 min 15, on allongera le clip `v1-06`.
 
 ## Déroulé et minutage
 
 | # | Clip | Durée | Mots | Contenu |
 | --- | --- | --- | --- | --- |
 | 1 | `v1-01-ouverture` ✅ | 16 s | 16 | Zellige, arche, la narratrice présente Khaoula |
-| 2 | `v1-02-projet-phare` ✅ | 18 s | 40 | La chaîne des fiches de constat |
-| 3 | `v1-03-contexte` ✅ | 18 s | 45 | Sans contexte / avec contexte |
-| 4 | `v1-06-donnees` 🆕 | 20 s | 44 | Le second projet : les données de la SAAQ |
-| 5 | `v1-04-parcours` ✅ | 19 s | 40 | Tunisie, 9 ans d'audit, CISA, Québec, IA |
-| 6 | `v1-07-atouts` 🆕 | 15 s | 32 | Ce que j'apporte |
-| 7 | `v1-05-conclusion` ✅ | 14 s | 22 | Mot de la fin, signature KHAOULA |
-| | **Total** | **2 min 00** | **239** | environ 1 min 42 de voix, le reste en pauses, logo et musique |
+| 2 | `v1-02-projet-phare` ✅ | 18 s | 44 | La chaîne des fiches de constat |
+| 3 | `v1-03-contexte` ✅ | 18 s | 48 | Sans contexte / avec contexte |
+| 4 | `v1-04-donnees` 🆕 | 20 s | 44 | Le second projet : les données de la SAAQ |
+| 5 | `v1-05-parcours` ✅ | 19 s | 40 | Tunisie, 9 ans d'audit, CISA, Québec, IA |
+| 6 | `v1-06-atouts` 🆕 | 15 s | 32 | Ce que j'apporte |
+| 7 | `v1-07-conclusion` ✅ | 14 s | 22 | Mot de la fin, signature KHAOULA |
+| | **Total** | **2 min 00** | **246** | environ 1 min 42 de voix, le reste en pauses, logo et musique |
 
-Les numéros des nouveaux clips (`06`, `07`) suivent l'ordre de création ; l'ordre du montage est celui du tableau.
+Les clips sont numérotés dans l'ordre du montage (renumérotés le 4 décembre 2026) : fichiers de scène, storyboards, voix (`assets/voix/v1-0X.m4a`) et vidéos (`out/`) portent le même numéro.
 
 ## Le texte de la voix
 
 ### 1 · Ouverture (de 6,5 à 13,5 s) ✅
-> Aslema ! Je vous présente Khaoula : auditrice TI certifiée CISA, qui allie audit et intelligence artificielle.
+> Bonjour ! Je vous présente Khaoula : auditrice TI certifiée CISA, qui allie audit et intelligence artificielle.
 
 ### 2 · Projet phare ✅
-> Mon projet phare : transformer les rapports d'audit publics en fiches de constat. Un script convertit le rapport ; guidée par mon fichier de contexte, l'IA rédige une fiche par constat. Et je vérifie chaque fiche contre le rapport source, avant de la valider.
+> Mon projet phare : transformer les rapports d'audit publics en fiches de constat. Un script convertit le rapport ; guidée par mon fichier de contexte, l'IA rédige en quelques minutes une fiche par constat. Mon temps va à vérifier chaque fiche contre le rapport, avant de la valider.
 
 ### 3 · Sans contexte / avec contexte ✅
-> J'ai comparé deux essais : avec et sans fichier de contexte. Sans contexte, l'IA a attribué au rapport une cause qu'il ne donne pas, et elle a découpé les constats autrement qu'un auditeur. Avec mon contexte, chaque cause est appuyée par le rapport, et l'IA retrouve le découpage humain.
+> J'ai comparé deux essais : avec et sans fichier de contexte. Sans contexte, l'IA a attribué au rapport une cause qu'il ne donne pas, et elle a découpé les constats autrement qu'un auditeur. Avec mon contexte, chaque cause est appuyée par le rapport, l'IA retrouve le découpage humain, et j'ai moins à corriger.
 
 ### 4 · Le second projet : les données 🆕
 > Deuxième exemple : 886 795 rapports d'accident de la SAAQ, de 2016 à 2022. Avec neuf scripts Python reproductibles, j'ai profilé, nettoyé et analysé ces données, jusqu'à un tableau de bord qui montre quand et où les accidents sont les plus graves.
@@ -77,6 +77,6 @@ Les numéros des nouveaux clips (`06`, `07`) suivent l'ordre de création ; l'or
 
 ## Décisions
 
-1. Deux nouveaux clips ajoutés : `v1-06-donnees` et `v1-07-atouts`.
+1. Deux nouveaux clips ajoutés : `v1-04-donnees` et `v1-06-atouts`.
 2. Durée finale de la vidéo 1 : 2 min.
 3. Textes des sections 4 et 6 : validés.

@@ -140,7 +140,7 @@ function ribbonLine([[ax, ay], [bx, by]], e) {
   return [[ax + nx, ay + ny], [bx + nx, by + ny], [bx - nx, by - ny], [ax - nx, ay - ny]];
 }
 
-// ---------- Objets du parcours (v1-04) ----------
+// ---------- Objets du parcours (v1-05) ----------
 //   registres(x, y, w, { cle })          pile de registres et de dossiers (l'audit dans le secteur public)
 //   medaille(x, y, r, { rot, cle })       médaille or suspendue par un ruban bleu nuit ; (x, y) = point d'attache
 //   vagues(x0, x1, y, { t, cle })         la mer : lignes or ondulées
@@ -198,7 +198,7 @@ function flocons(t, n, o = {}) {
   }
 }
 
-// ---------- Objets des données (v1-06, v1-07) ----------
+// ---------- Objets des données (v1-04, v1-06) ----------
 //   tableauDeBord(cx, base, w, h, { barres, grille, courbe, rouge, t, cle })
 //       un cadre en arche avec trois graphiques muets ; barres, grille, courbe : 0..1 (construction) ; rouge : 0..1 (la case la plus grave)
 //       renvoie { caseRouge: [x, y], barreRouge: [x, y] } pour y accrocher un fil

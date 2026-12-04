@@ -1,9 +1,9 @@
-// v1-05-conclusion.js : conclusion de la vidéo 1 (14 s). Storyboard : storyboards/v1-05-conclusion.md
-//   A 0–2,5 s    l'or pâle de v1-04 devient ivoire ; l'arche se trace, la narratrice revient
+// v1-07-conclusion.js : conclusion de la vidéo 1 (14 s). Storyboard : storyboards/v1-07-conclusion.md
+//   A 0–2,5 s    l'or pâle de v1-05 devient ivoire ; l'arche se trace, la narratrice revient
 //   B 2,5–8,5 s  le mot de la fin ; médaille, fiche et étoile de l'IA en résumé    (titre et LinkedIn : tiers gauche)
 //   C 8,5–11 s   la porte lumineuse rétrécit dans la nuit ; le zellige revient des bords vers le centre
 //   D 11–14 s    zellige, lumière, cœur rouge (comme à l'ouverture) ; fondu au bleu nuit (logo et « Merci » : centre)
-//   node render.mjs --loop=v1-05-conclusion --clip --out=out/v1-05-conclusion.mp4
+//   node render.mjs --loop=v1-07-conclusion --clip --out=out/v1-07-conclusion.mp4
 (() => {
   const PORTE = { x: 1350, base: H + 40, w: 1000, h: 1000 };   // la même arche que dans l'ouverture
   const CX = 960, CY = 540;
@@ -13,7 +13,7 @@
     push(); translate(px, py); scale(k); translate(-px, -py);
     if (t >= 8.5) { boilSeed('porteFond'); paint(archePts(PORTE.x, PORTE.base, PORTE.w, PORTE.h), { wash: KH.ivoire, ink: null }); }
     arche(PORTE.x, PORTE.base, PORTE.w, PORTE.h, { trace: ease(seg(t, 1.0, 2.2)), trait: 1.6, double: 16, clous: true, cle: 'cadre' });
-    const parle = t > 3.2 && t < 7.8 ? voixFactice(t - 3.2) : 0;
+    const parle = parleVoix(t, 'v1-07', 1.8);
     narratriceImage(PORTE.x, PORTE.base, 1000, {
       t, bouche: parle, alpha: ease(seg(t, 1.0, 1.6)), dy: 40 * (1 - easeOut(seg(t, 1.0, 1.8))), decalageCligne: 2.085,
     });
@@ -64,6 +64,6 @@
     if (qf > 0) { push(); noStroke(); const c = color(KH.bleuNuit); c.setAlpha(255 * qf); fill(c); rect(-60, -60, W + 120, H + 120); pop(); }
   }
 
-  LOOPS['v1-05-conclusion'] = scene;
-  LOOPS['v1-05-conclusion'].len = 14;
+  LOOPS['v1-07-conclusion'] = scene;
+  LOOPS['v1-07-conclusion'].len = 14;
 })();

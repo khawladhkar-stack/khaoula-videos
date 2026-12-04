@@ -177,6 +177,13 @@ function narratriceImage(x, y, h, o = {}) {
   image(g, x - w / 2, y - h * sy + souffle + (o.dy || 0), w, h * sy);
   if (al < 1) noTint();
 }
+// Bouche selon la vraie voix d'un clip (VOIX, généré par scripts/extraire_voix.py), qui commence à `debut` secondes.
+// Fermée avant et après la voix. Si VOIX manque, retombe sur voixFactice().
+function parleVoix(t, nom, debut) {
+  const v = typeof VOIX !== 'undefined' && VOIX[nom];
+  if (!v) return t > debut && t < debut + 5 ? voixFactice(t - debut) : 0;
+  return t > debut && t < debut + v.duree ? boucheVoix(t - debut, v.volumes) : 0;
+}
 // Voix factice pour les essais (avant d'avoir le vrai fichier audio) : syllabes ~4,5 par seconde, avec des pauses.
 function voixFactice(t) {
   const syl = Math.floor(t * 4.5), k = frac(t * 4.5), phrase = Math.floor(t / 2.6), dansPhrase = frac(t / 2.6) < .82;
