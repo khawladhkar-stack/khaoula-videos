@@ -320,3 +320,5 @@ Modèle :
 - **Clip v3-05 validé**.
 - **Scène v3-06-table construite** : `src/scenes/v3-06-table.js` (20 s) ; nouveaux dans `src/objets.js` : `platCouscous()` (motif de poterie de Nabeul), `vapeur()`, `main()`, `piment()`, `guirlandePiments()`, `potHarissa()`. Problèmes à la première planche : bras trop longs et paumes minuscules, piments trop petits, vapeur grise, voile final qui coupait le plat → mains redessinées (doigts en ellipses), piments agrandis, vapeur or pâle, fondu sur tout l'écran. Vidéo : `out/v3-06-table.mp4`.
 - **Clip v3-06 validé**.
+- **Scène v3-07-accueil construite** : `src/scenes/v3-07-accueil.js` (12 s) : verre de thé, brik qui se casse, assiette, louche, mains de l'hôte et de l'invité, jasmin. Problèmes à la première planche : objets trop petits, filet de thé invisible (ligne de deux points, même défaut que le fil d'or du clip 5) → caméra rapprochée (×1,25 et ×1,3), filet en 13 points. Vidéo : `out/v3-07-accueil.mp4`.
+- **Clip v3-07 validé**.
