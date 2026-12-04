@@ -322,3 +322,5 @@ Modèle :
 - **Clip v3-06 validé**.
 - **Scène v3-07-accueil construite** : `src/scenes/v3-07-accueil.js` (12 s) : verre de thé, brik qui se casse, assiette, louche, mains de l'hôte et de l'invité, jasmin. Problèmes à la première planche : objets trop petits, filet de thé invisible (ligne de deux points, même défaut que le fil d'or du clip 5) → caméra rapprochée (×1,25 et ×1,3), filet en 13 points. Vidéo : `out/v3-07-accueil.mp4`.
 - **Clip v3-07 validé**.
+- **Scène v3-08-conclusion construite** : `src/scenes/v3-08-conclusion.js` (12 s), même construction que la conclusion de la vidéo 1. Problèmes à la première planche : petites arches trop petites, traces grises après leur effacement, intérieur ivoire de la porte qui disparaissait, puis une tache bleue dans la porte (l'ellipse « zone calme » du logo, peinte au pinceau, passait par-dessus) → arches agrandies et retirées après le fondu, porte en aplat uni, zone calme peinte seulement après la fermeture. Vidéo : `out/v3-08-conclusion.mp4`.
+- **Clip v3-08 validé. Les 8 clips de la vidéo 3 sont construits et validés** (voix provisoire ; manquent les vraies voix v3-01 à v3-08, puis le montage).
