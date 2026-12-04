@@ -213,3 +213,21 @@ Modèle :
 - **Problèmes et corrections** : les socles des colonnes et les stations restaient visibles jusqu'à la fin de v1-06, ce qui cassait le raccord avec v1-04 → ils s'effacent avant le retour du parchemin. Dans v1-07, le fil de vérification traversait le cadre de l'étoile ; le courber davantage ne suffisait pas → l'étoile encadrée monte et rapetisse pendant la vérification, pour laisser la place au fil.
 - **Bilan** : la vidéo 1 compte 7 clips, soit 2 min d'animation, dans l'ordre du montage : v1-01, v1-02, v1-03, v1-06, v1-04, v1-07, v1-05.
 - **Validation** : clips validés par Khaoula le 1er décembre 2026.
+
+## 2026-12-01 · Claude Code · Préparation du test des voix
+- **Demande** : préparer le test des voix synthétiques pour la vidéo 1.
+- **Contexte fourni** : `scripts/v1-script.md`, le choix de voix de `RESUME-PROJET.md`.
+- **Résultat** : `docs/voix/test-voix.md` : texte de test d'environ 30 s qui réunit les pièges (Aslema, Khaoula, CISA, TI, SAAQ, 886 795, IA) avec les prononciations voulues et des astuces d'écriture ; trois outils à comparer (ElevenLabs, voix neuronales Microsoft par Clipchamp ou Azure, un troisième au choix) ; question de l'accent (France, Québec, touche tunisienne) ; grille de notation sur 35 ; consignes d'export (un fichier WAV par clip dans `assets/voix/`) pour la synchronisation des bouches. Dossiers `docs/voix/essais/` et `assets/voix/` créés.
+- **À faire par moi** : écouter 2 ou 3 voix, remplir la grille, garder les essais, puis exporter les 7 fichiers de la voix retenue.
+
+## 2026-12-04 · Claude Code · Voix : premier essai et gain de temps dans le script
+- **Demande** : tester les voix ; ajouter au projet phare l'idée que l'IA fait gagner du temps à l'auditrice.
+- **Contexte fourni** : `docs/voix/test-voix.md`, `scripts/v1-script.md`, mon essai `docs/voix/essais/clipchamp-france.m4a`.
+- **Résultat** :
+  - Outil de voix retenu : **la synthèse vocale gratuite de Windows 11 (Clipchamp)**. Raison : elle suffit pour le projet et ne coûte rien ; la comparaison se fait entre des voix du même outil (accent de France, du Québec).
+  - Premier essai mesuré : 24 s pour le texte de test, environ 150 mots par minute (proche des 140 visés) ; pause d'1 s après « Aslema ! ».
+  - Projet phare (script et storyboard v1-02) : « l'IA rédige **en quelques minutes** une fiche par constat. **Mon temps va à vérifier** chaque fiche contre le rapport, avant de la valider. »
+- **Problème** : je n'ai pas mesuré le temps de l'IA (seulement le relevé manuel de Rawdon, 20 à 35 min) ; une phrase avec un chiffre précis ne serait pas prouvée. La première version de la phrase ajoutait 10 mots (environ 4 s de trop pour un clip de 18 s).
+- **Correction** : formulation sans chiffre inventé (version B), fusionnée avec la phrase précédente : 44 mots au lieu de 40, environ 18 s de voix.
+- **À venir** : la phrase d'ouverture dure 7,4 s avec cette voix, contre 5 s prévues dans v1-01 → allonger le moment où la narratrice parle quand le fichier `v1-01` sera prêt.
+- **Suite (section 3, sans / avec contexte)** : même idée prolongée : « Avec mon contexte, chaque cause est appuyée par le rapport, l'IA retrouve le découpage humain, **et j'ai moins à corriger**. » Formulation prouvée par l'essai (sans contexte, l'IA invente une cause), sans parler de temps non mesuré. 48 mots au lieu de 45 (environ 19 s pour un clip de 18 s, à vérifier avec la vraie voix).

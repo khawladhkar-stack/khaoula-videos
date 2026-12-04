@@ -18,13 +18,13 @@ Les 5 clips animés font **85 s**, et leurs phrases environ **160 mots** (70 s d
 | # | Clip | Durée | Mots | Contenu |
 | --- | --- | --- | --- | --- |
 | 1 | `v1-01-ouverture` ✅ | 16 s | 16 | Zellige, arche, la narratrice présente Khaoula |
-| 2 | `v1-02-projet-phare` ✅ | 18 s | 40 | La chaîne des fiches de constat |
-| 3 | `v1-03-contexte` ✅ | 18 s | 45 | Sans contexte / avec contexte |
+| 2 | `v1-02-projet-phare` ✅ | 18 s | 44 | La chaîne des fiches de constat |
+| 3 | `v1-03-contexte` ✅ | 18 s | 48 | Sans contexte / avec contexte |
 | 4 | `v1-06-donnees` 🆕 | 20 s | 44 | Le second projet : les données de la SAAQ |
 | 5 | `v1-04-parcours` ✅ | 19 s | 40 | Tunisie, 9 ans d'audit, CISA, Québec, IA |
 | 6 | `v1-07-atouts` 🆕 | 15 s | 32 | Ce que j'apporte |
 | 7 | `v1-05-conclusion` ✅ | 14 s | 22 | Mot de la fin, signature KHAOULA |
-| | **Total** | **2 min 00** | **239** | environ 1 min 42 de voix, le reste en pauses, logo et musique |
+| | **Total** | **2 min 00** | **246** | environ 1 min 42 de voix, le reste en pauses, logo et musique |
 
 Les numéros des nouveaux clips (`06`, `07`) suivent l'ordre de création ; l'ordre du montage est celui du tableau.
 
@@ -34,10 +34,10 @@ Les numéros des nouveaux clips (`06`, `07`) suivent l'ordre de création ; l'or
 > Aslema ! Je vous présente Khaoula : auditrice TI certifiée CISA, qui allie audit et intelligence artificielle.
 
 ### 2 · Projet phare ✅
-> Mon projet phare : transformer les rapports d'audit publics en fiches de constat. Un script convertit le rapport ; guidée par mon fichier de contexte, l'IA rédige une fiche par constat. Et je vérifie chaque fiche contre le rapport source, avant de la valider.
+> Mon projet phare : transformer les rapports d'audit publics en fiches de constat. Un script convertit le rapport ; guidée par mon fichier de contexte, l'IA rédige en quelques minutes une fiche par constat. Mon temps va à vérifier chaque fiche contre le rapport, avant de la valider.
 
 ### 3 · Sans contexte / avec contexte ✅
-> J'ai comparé deux essais : avec et sans fichier de contexte. Sans contexte, l'IA a attribué au rapport une cause qu'il ne donne pas, et elle a découpé les constats autrement qu'un auditeur. Avec mon contexte, chaque cause est appuyée par le rapport, et l'IA retrouve le découpage humain.
+> J'ai comparé deux essais : avec et sans fichier de contexte. Sans contexte, l'IA a attribué au rapport une cause qu'il ne donne pas, et elle a découpé les constats autrement qu'un auditeur. Avec mon contexte, chaque cause est appuyée par le rapport, l'IA retrouve le découpage humain, et j'ai moins à corriger.
 
 ### 4 · Le second projet : les données 🆕
 > Deuxième exemple : 886 795 rapports d'accident de la SAAQ, de 2016 à 2022. Avec neuf scripts Python reproductibles, j'ai profilé, nettoyé et analysé ces données, jusqu'à un tableau de bord qui montre quand et où les accidents sont les plus graves.

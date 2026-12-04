@@ -82,7 +82,7 @@
 
 ## Voix (validée, environ 45 mots)
 
-« J'ai comparé deux essais : avec et sans fichier de contexte. Sans contexte, l'IA a attribué au rapport une cause qu'il ne donne pas, et elle a découpé les constats autrement qu'un auditeur. Avec mon contexte, chaque cause est appuyée par le rapport, et l'IA retrouve le découpage humain. »
+« J'ai comparé deux essais : avec et sans fichier de contexte. Sans contexte, l'IA a attribué au rapport une cause qu'il ne donne pas, et elle a découpé les constats autrement qu'un auditeur. Avec mon contexte, chaque cause est appuyée par le rapport, l'IA retrouve le découpage humain, et j'ai moins à corriger. »
 
 ## Honnêteté des résultats
 
