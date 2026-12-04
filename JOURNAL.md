@@ -286,3 +286,15 @@ Modèle :
   - Les horaires des mots donnés par Whisper (modèle small) étaient faux par endroits (« projet » étalé de 1,7 à 4,6 s) → sous-titres calés sur les pauses réelles de la voix ; Whisper sert de contrôle du texte.
   - Lignes de sous-titres coupées sur « le » ou « de » → une ligne ne se termine plus sur un petit mot.
   - Première musique trop basse (−49 dB sous la voix, inaudible) → volume relevé et compression adoucie.
+
+## 2026-12-04 · Claude Code · Sous-titres recalés, licence de la musique, script de la vidéo 3
+- **Demande 1** : vers 1:00, le sous-titre « Avec neuf scripts… » arrivait avant la fin de « de 2016 à 2022 ».
+- **Cause** : le texte était réparti selon le nombre de lettres ; les nombres (886 795, 2016, 2022) ont peu de lettres mais sont longs à dire.
+- **Correction** (`scripts/composer_v1.py`) : une ligne qui finit sur une ponctuation finit à une vraie pause de la voix, et la suivante commence quand la voix reprend. Nouveau rendu : `renders/video1-finale.mp4` (108 Mo, 8 min 27 s).
+- **Licence** : capture de la page Unminus de « Open Minded » (Kit Wheston), téléchargement gratuit « $0+ » : `docs/licences/unminus-open-minded.png`.
+- **Demande 2** : commencer le script de la vidéo 3 (la Tunisie).
+- **Résultat** : `scripts/v3-script.md`, brouillon : 8 clips, 2 min, environ 205 mots ; couscous (UNESCO 2020), harissa (UNESCO 2022), cuisine de rue, fêtes et douceurs, artisanat (Nabeul, Kairouan, Sidi Bou Saïd), accueil ; mots tunisiens Aslema, bnin, Saha. 3 questions en attente.
+- **Suite, script v2 de la vidéo 3, à ma demande** : le premier brouillon était trop culinaire. Nouveau fil : paysages du nord au sud (forêts de Kroumirie, plages de Tabarka à Djerba, Sahara), histoire (Carthage, El Jem, Kairouan), puis la table qui réunit ces cultures. Couscous « souvent le dimanche » (et non le vendredi) ; images de piments rouges pour la harissa. 8 clips, 2 min, environ 197 mots. Une vidéo de présentation de la Tunisie servira d'inspiration seulement (droits d'auteur).
+- **Suite, inspiration et Tunis** : deux films de « The Dreamer Wild and Free » regardés (sans voix : images seulement), idées notées dans `scripts/v3-script.md` sans réutiliser leurs images. À ma demande, Tunis ajoutée au clip de la côte (flamants roses du lac, médina) : clip 3 passé à 18 s, nord à 13 s, sud à 14 s ; total 2 min, environ 211 mots.
+- **Suite** : « montagnes de Kroumirie » remplacé par « autour d'Aïn Draham, les montagnes… » (nom plus connu, plus facile à prononcer pour la voix).
+- **Script de la vidéo 3 validé** (4 décembre 2026).
