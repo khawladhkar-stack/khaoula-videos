@@ -306,3 +306,5 @@ Modèle :
 - **Storyboard v3-06-table validé** : couscous du dimanche partagé (mains), guirlandes de piments rouges au soleil, pot de harissa ; deux sceaux UNESCO. Exception validée : plus de rouge dans le plan des piments (5 s).
 - **Storyboard v3-07-accueil validé** : brik et thé aux pignons, l'hôte ressert malgré le « non merci », jasmin qui couvre l'écran.
 - **Storyboard v3-08-conclusion validé** : la narratrice revient, quatre petites arches résument le voyage, « Saha ! », l'arche se referme sur le zellige et le logo. **Les 8 storyboards de la vidéo 3 sont validés.**
+- **Scène v3-01-ouverture construite** : `src/scenes/v3-01-ouverture.js` (13 s) ; nouveaux dans `src/khaoula.js` : `carteTunisie()` (contour simplifié d'environ 35 points, tracé progressif), `carteXY()`, `signeMontagne()`, `signeVague()`, `signeDune()`. Voix provisoire (`voixFactice`) en attendant `assets/voix/v3-01.m4a`. Première planche : carte trop petite et trait trop fin → carte agrandie (hauteur 680 → 780 px), trait et signes épaissis. Vidéo : `out/v3-01-ouverture.mp4`.
+- **Clip v3-01 validé** (vidéo avec voix provisoire).

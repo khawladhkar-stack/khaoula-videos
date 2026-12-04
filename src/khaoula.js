@@ -126,3 +126,39 @@ function porteBleue(cx, base, w, h, o = {}) {
   }
   paint(ellPts(cx + w * .08, base - h * .42, sw * 2.4, sw * 2.4, 10), { wash: KH.or, ink: null });   // heurtoir
 }
+
+// ---------- Carte de la Tunisie (vidéo 3) ----------
+// Contour simplifié (longitude, latitude), en partant de Tabarka vers l'est, puis le long de la côte jusqu'à la Libye,
+// et retour par la frontière algérienne. Une quarantaine de points : assez pour reconnaître le pays, pas plus.
+const TUNISIE_LONLAT = [
+  [8.6, 36.95], [9.2, 37.2], [9.87, 37.34], [10.2, 37.1], [10.35, 36.88], [10.6, 36.85], [10.95, 37.05], [11.05, 37.08],
+  [11.1, 36.85], [10.6, 36.45], [10.55, 36.1], [10.65, 35.8], [11.05, 35.6], [11.15, 35.2], [10.75, 34.75], [10.35, 34.2],
+  [10.05, 33.9], [10.4, 33.65], [10.9, 33.75], [11.15, 33.3], [11.55, 33.15], [11.45, 32.6], [10.85, 32.1], [10.3, 31.7],
+  [10.15, 31.0], [9.55, 30.25], [9.1, 30.9], [8.6, 31.9], [8.0, 32.4], [7.55, 33.3], [7.7, 34.2], [8.25, 34.65],
+  [8.4, 35.3], [8.3, 36.0], [8.45, 36.4], [8.6, 36.95],
+];
+// carteXY(lon, lat, o) : position à l'écran d'un lieu de la carte (o = { x, y, h } : coin haut-gauche et hauteur)
+function carteXY(lon, lat, o) {
+  const k = o.h / 7.3;                                        // 7,3° de latitude entre le nord et le sud
+  return [o.x + (lon - 7.5) * k * .82, o.y + (37.5 - lat) * k];   // ,82 : un degré de longitude est plus court
+}
+// carteTunisie({ x, y, h, trace, couleur, trait, cle }) : le contour se trace d'un seul trait (trace 0 → 1)
+function carteTunisie(o = {}) {
+  const k = clamp(o.trace ?? 1);
+  if (k <= 0) return;
+  const P = TUNISIE_LONLAT.map(([lo, la]) => carteXY(lo, la, o));
+  boilSeed(o.cle ?? 'carte');
+  inkLine(P.slice(0, Math.max(2, Math.ceil(P.length * k))), o.trait ?? 1.6, o.couleur ?? KH.or, 'ink', .5);
+}
+// petits signes posés sur la carte (s = taille en px)
+function signeMontagne(x, y, s, col = KH.or, sw = 1.2) {
+  inkLine([[x - s, y + s * .5], [x - s * .35, y - s * .55], [x, y], [x + s * .4, y - s * .75], [x + s, y + s * .5]], sw, col, 'ink', .2);
+}
+function signeVague(x, y, s, col = KH.or, sw = 1.2) {
+  const P = []; for (let i = 0; i <= 16; i++) { const u = i / 16; P.push([x - s + 2 * s * u, y + Math.sin(u * TAU * 1.5) * s * .25]); }
+  inkLine(P, sw, col, 'ink', .5);
+}
+function signeDune(x, y, s, col = KH.or, sw = 1.2) {
+  const P = []; for (let i = 0; i <= 14; i++) { const u = i / 14; P.push([x - s + 2 * s * u, y - Math.sin(u * Math.PI) * s * .45 * (1 - u * .35)]); }
+  inkLine(P, sw, col, 'ink', .5);
+}
