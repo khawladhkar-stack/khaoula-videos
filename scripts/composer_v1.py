@@ -119,19 +119,27 @@ def sous_titres(n, texte, debut_voix):
         return P[-1][1]
 
     mots = texte.split()
-    poids = [len(m) + 1 for m in mots]
+    # un chiffre se dit en plusieurs syllabes (« 886 » = « huit cent quatre-vingt-six ») : environ 3 lettres par chiffre
+    poids = [len(m) + 1 + 2 * sum(ch.isdigit() for ch in m) for m in mots]
     C, acc, temps = sum(poids), 0, []
     for p in poids:
         temps.append((heure(acc / C), heure((acc + p) / C))); acc += p
     # chaque fin de ligne qui tombe près d'une pause s'y cale
     pauses = [b for (_, b) in P[:-1]]
-    out = []
+    reprises = [a for (a, _) in P[1:]]          # moments où la voix reprend après une pause
+    # Une ligne qui finit sur une ponctuation finit à une vraie pause (cherchée jusqu'à 1,5 s autour de l'estimation),
+    # et la ligne suivante commence quand la voix reprend : les sous-titres ne prennent jamais d'avance sur la voix.
+    out, derniere, suite = [], -1, None
     for ligne in phrases(mots):
+        deb = suite if suite is not None else temps[ligne[0]][0]
+        suite = None
         fin = temps[ligne[-1]][1]
-        proche = min(pauses, key=lambda p: abs(p - fin), default=None)
-        if proche is not None and abs(proche - fin) < .5:
-            fin = proche
-        out.append({'debut': round(debut_voix + temps[ligne[0]][0], 3), 'fin': round(debut_voix + fin + .2, 3),
+        libres = [k for k in range(derniere + 1, len(pauses)) if pauses[k] > deb]
+        rayon = 1.5 if re.search(r'[.!?;:…,]$', mots[ligne[-1]]) else .5
+        k = min(libres, key=lambda k: abs(pauses[k] - fin), default=None)
+        if k is not None and abs(pauses[k] - fin) < rayon:
+            fin, derniere, suite = pauses[k], k, reprises[k]
+        out.append({'debut': round(debut_voix + deb, 3), 'fin': round(debut_voix + fin + .2, 3),
                     'texte': ' '.join(mots[i] for i in ligne)})
     for x in out:                               # au moins 0,8 s par ligne, le temps de la lire
         x['fin'] = max(x['fin'], x['debut'] + .8)
