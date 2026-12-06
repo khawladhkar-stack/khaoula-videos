@@ -326,3 +326,9 @@ Modèle :
 - **Clip v3-08 validé. Les 8 clips de la vidéo 3 sont construits et validés** (voix provisoire ; manquent les vraies voix v3-01 à v3-08, puis le montage).
 - **Vraies voix v3-01 à v3-08 intégrées** : copiées dans `assets/voix/`. `scripts/extraire_voix.py` accepte maintenant `v1` ou `v3` et écrit `src/voix-v3.js` (chargé dans `studio.html`). Bouche de la narratrice synchronisée dans les clips 1 et 8 (voix du clip 8 avancée à 0,5 s), clips rendus de nouveau.
 - **Montage de la vidéo 3** : `scripts/composer_v3.py`, copie adaptée de `composer_v1.py` (8 clips, 13 titres aux zones des storyboards, mêmes sous-titres calés sur les pauses, même musique Unminus avec baisse sous la voix). `npx hyperframes check` réussi ; rendu dans `renders/video3-finale.mp4`.
+
+## 2026-12-05 · Claude Code · Script de la vidéo 2 (v1)
+- **Demande** : écrire le script de la vidéo 2, le processus de création.
+- **Contexte fourni** : `CLAUDE.md` (sujet, durée 2 min 45, Clawd dans le rôle de Claude), `JOURNAL.md`, le script validé de la vidéo 3 (même format).
+- **Résultat** : `scripts/v2-script.md`, 9 clips, environ 275 mots : contexte, Design System, narratrice, animation, itérations, voix et montage, leçons. Les erreurs réelles du journal (flamants, dunes, sous-titres) servent d'exemples.
+- **Validation** : script validé par Khaoula le 5 décembre 2026.
