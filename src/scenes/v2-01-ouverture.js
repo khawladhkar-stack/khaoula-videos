@@ -1,4 +1,4 @@
-// v2-01-ouverture.js : ouverture de la vidéo 2 (14 s). Storyboard : storyboards/v2-01-ouverture.md
+// v2-01-ouverture.js : ouverture de la vidéo 2 (16 s ; 14 s au storyboard, allongé pour la vraie voix). Storyboard : storyboards/v2-01-ouverture.md
 //   A 0–2,6 s     le zellige or renaît sur le bleu nuit, une arche se trace puis s'ouvre sur l'ivoire (titre au centre, au montage)
 //   B 2,6–11,5 s  la narratrice parle ; sur « Voici Claude », Clawd entre, salue, fonce avec son pinceau…
 //                 et s'arrête net sur « je décide » : « ! », pinceau caché, il attend (titre en haut, au montage)
@@ -68,22 +68,27 @@
     return x;
   }
 
-  function jour(t) {
+  // temps « du gag » : calé sur la vraie voix v2-01 (« Voici Claude » à 9,6 s, « je décide » à 12,8 s).
+  // Le gag a été construit sur 7,5–14 s ; tw ramène le temps réel (9,7–16 s) sur ce découpage.
+  const warp = t => t < 9.7 ? t - 2.2 : t < 12.7 ? 7.5 + (t - 9.7) * 2.3 / 3.0 : 9.8 + (t - 12.7) * 4.2 / 3.3;
+
+  function jour(tr) {
+    const tw = warp(tr), t = tw;
     const recul = ease(seg(t, 7.3, 8.6)), glisse = ease(seg(t, 12.8, 14));
     camBegin(lerp(CX, CX - 90, glisse), CY, lerp(1.05, 1, recul));
     push(); noStroke(); fill(KH.ivoire); rect(-200, -200, W + 400, H + 400); pop();
-    arche(1350, H + 40, 1000, 1000, { trace: ease(seg(t, 2.6, 3.6)), trait: 1.6, double: 16, clous: true, cle: 'cadre' });
+    arche(1350, H + 40, 1000, 1000, { trace: ease(seg(tr, 2.6, 3.6)), trait: 1.6, double: 16, clous: true, cle: 'cadre' });
 
     // un peu de jasmin flotte pendant qu'elle parle seule (calme)
-    const jv = ease(seg(t, 3.2, 4.2)) * (1 - ease(seg(t, 7.0, 7.8)));
+    const jv = ease(seg(tr, 3.2, 4.2)) * (1 - ease(seg(t, 7.0, 7.8)));
     if (jv > .02) for (let i = 0; i < 5; i++) {
       boilSeed('jf' + i);
       jasmin(140 + i * 150 + 30 * Math.sin(t * .6 + i), 260 + 90 * hash(i * 3.7) + 14 * Math.sin(t * .8 + i * 2), 26 + 14 * hash(i), { rot: t * .2 + i, trait: .4, encre: mixCol(KH.or, KH.ivoire, 1 - jv * .7) });
     }
 
     narratriceImage(1350, H + 70, 1000, {
-      t, bouche: parleVoix(t, 'v2-01', 2.8), decalageCligne: 1.9,
-      alpha: ease(seg(t, 2.6, 3.2)), dy: 40 * (1 - easeOut(seg(t, 2.6, 3.4))),
+      t: tr, bouche: parleVoix(tr, 'v2-01', 2.8), decalageCligne: 1.9,
+      alpha: ease(seg(tr, 2.6, 3.2)), dy: 40 * (1 - easeOut(seg(tr, 2.6, 3.4))),
     });
 
     const cx = clawdA(t);
@@ -103,5 +108,5 @@
 
   //   node render.mjs --loop=v2-01-ouverture --clip --out=out/v2-01-ouverture.mp4
   LOOPS['v2-01-ouverture'] = t => (t < 2.6 ? nuit(t) : jour(t));
-  LOOPS['v2-01-ouverture'].len = 14;
+  LOOPS['v2-01-ouverture'].len = 16;
 })();

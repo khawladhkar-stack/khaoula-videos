@@ -360,3 +360,12 @@ Modèle :
 - **Storyboard v2-09-conclusion** : `storyboards/v2-09-conclusion.md` (14 s) : Clawd rejoint la narratrice, lui tend son pinceau puis le garde (chacun son rôle) ; trois cadres des trois vidéos ; merci ; la porte se referme comme dans les vidéos 1 et 3. Validé par Khaoula le 5 décembre 2026.
 - **Scène v2-09-conclusion construite** : `src/scenes/v2-09-conclusion.js` (14 s), fermeture reprise de v3-08 (porte, nuit, zellige, zone calme, point rouge) ; Clawd entre dans la porte avec la narratrice. Pas de correction nécessaire à la première planche. Vidéo : `out/v2-09-conclusion.mp4` (336 images contrôlées). **Les 9 clips de la vidéo 2 sont construits** (voix provisoire ; manquent les vraies voix v2-01 à v2-09, puis le montage).
 - **Clip v2-09 validé** par Khaoula le 5 décembre 2026. Les 9 clips de la vidéo 2 sont validés.
+
+## 2026-12-05 · Claude Code · Vraies voix et montage de la vidéo 2
+- **Demande** : intégrer mes 9 voix (générées dans Clipchamp) et monter la vidéo 2.
+- **Résultat** : voix trouvées sous les noms `v02-01` à `v02-09` dans le dossier principal, copiées en `assets/voix/v2-0X.m4a` ; `src/voix-v2.js` généré (`extraire_voix.py v2`) et chargé dans `studio.html`. Toutes les voix tiennent dans leur clip.
+- **Problème** : dans le clip 1, la vraie voix est plus lente que prévu : « je décide » tombe à 12,8 s, alors que Clawd s'arrêtait à 9,8 s.
+- **Correction** : clip 1 allongé de 14 à 16 s ; le gag de Clawd suit un temps recalé sur les pauses de la voix (« Voici Claude » à 9,6 s, « je décide » à 12,8 s). Vidéo 2 : 2 min 47 au lieu de 2 min 45.
+- **Montage** : `scripts/composer_v2.py`, copie adaptée de `composer_v3.py` (9 clips, 13 titres, sous-titres calés sur les pauses, même musique). `npx hyperframes check` réussi. Rendu : `renders/video2-finale.mp4`.
+- **Correction après le premier rendu** : les noms des leçons (clip 8) tombaient sur Clawd, dans les arches → placés sous les arches (zone « note »). Vidéo finale : `renders/video2-finale.mp4` (2 min 47).
+- **Correction demandée** : « le son est un peu haut que ma voix ». Mesure : la musique n'était qu'à environ 8 dB sous la voix, et la baisse automatique était trop douce (seuil 0,05, rapport 3). Correction dans `composer_v2.py` : musique à 0,45 au lieu de 0,9, baisse plus forte (seuil 0,02, rapport 8). Mesuré après : musique environ 22 dB sous la voix pendant qu'elle parle, environ 10 dB sous dans les silences. Rendu refait.
