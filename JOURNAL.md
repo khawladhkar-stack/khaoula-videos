@@ -369,3 +369,7 @@ Modèle :
 - **Montage** : `scripts/composer_v2.py`, copie adaptée de `composer_v3.py` (9 clips, 13 titres, sous-titres calés sur les pauses, même musique). `npx hyperframes check` réussi. Rendu : `renders/video2-finale.mp4`.
 - **Correction après le premier rendu** : les noms des leçons (clip 8) tombaient sur Clawd, dans les arches → placés sous les arches (zone « note »). Vidéo finale : `renders/video2-finale.mp4` (2 min 47).
 - **Correction demandée** : « le son est un peu haut que ma voix ». Mesure : la musique n'était qu'à environ 8 dB sous la voix, et la baisse automatique était trop douce (seuil 0,05, rapport 3). Correction dans `composer_v2.py` : musique à 0,45 au lieu de 0,9, baisse plus forte (seuil 0,02, rapport 8). Mesuré après : musique environ 22 dB sous la voix pendant qu'elle parle, environ 10 dB sous dans les silences. Rendu refait.
+
+## 2026-12-10 · Claude Code · README du projet et Design System
+- **Demande** : compléter `Design-System.html` avec la production, puis écrire le `README.md` du projet (intentions, contexte, outils, étapes, itérations, difficultés, apprentissages, liens).
+- **Résultat** : `Design-System.html` version 2 (blocs « à compléter » remplis, 10 captures intégrées, vérifié dans le navigateur) copié à la racine du dépôt ; `README.md` du projet écrit ; le README d'origine du kit déplacé dans `docs/README-ClaudeAnimationBase.md`.
